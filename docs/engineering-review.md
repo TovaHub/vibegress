@@ -13,35 +13,15 @@ Review the implementation as well as the manuals. The optional sibling directory
 | [NGINX ACME](https://github.com/nginx/nginx-acme/tree/0e2edfb58fca6fa383510e8e274ac46008ef8dcd) | `v0.4.2` | `0e2edfb58fca6fa383510e8e274ac46008ef8dcd` | `../vibegress-references/nginx-acme` |
 | [CertMagic](https://github.com/caddyserver/certmagic/tree/23f4deea4a5f1e933dbca570ae3d9ce87a6d1fe7) | `v0.25.6` | `23f4deea4a5f1e933dbca570ae3d9ce87a6d1fe7` | `../vibegress-references/certmagic` |
 
-From the Vibegress root, use these commands to populate missing clones and verify the four revisions. Preserve the full NGINX and Caddy histories for tracing fixes. If an existing checkout differs, inspect it before changing anything. Use the commit links when the local directory is unavailable.
+From the Vibegress root, run the [setup script](../scripts/setup-references.sh) with Git and a POSIX shell. The first run needs HTTPS access to GitHub.
 
 ```sh
-(
-  set -eu
-  refs=../vibegress-references
-  mkdir -p "$refs"
-  if [ ! -e "$refs/nginx" ]; then
-    git clone --branch release-1.31.11 https://github.com/nginx/nginx.git "$refs/nginx"
-  fi
-  if [ ! -e "$refs/caddy" ]; then
-    git clone --branch v2.11.9 https://github.com/caddyserver/caddy.git "$refs/caddy"
-  fi
-  test "$(git -C "$refs/nginx" rev-parse HEAD)" = e9b917e3736f8088f5e950cd118a9767760cb3b4
-  test "$(git -C "$refs/caddy" rev-parse HEAD)" = 0d98caea58f794f88e709b1bef2880996a471bca
-  test -z "$(git -C "$refs/nginx" status --porcelain)"
-  test -z "$(git -C "$refs/caddy" status --porcelain)"
-  if [ ! -e "$refs/nginx-acme" ]; then
-    git clone --branch v0.4.2 --depth=1 https://github.com/nginx/nginx-acme.git "$refs/nginx-acme"
-  fi
-  test "$(git -C "$refs/nginx-acme" rev-parse HEAD)" = 0e2edfb58fca6fa383510e8e274ac46008ef8dcd
-  test -z "$(git -C "$refs/nginx-acme" status --porcelain)"
-  if [ ! -e "$refs/certmagic" ]; then
-    git clone --branch v0.25.6 --depth=1 https://github.com/caddyserver/certmagic.git "$refs/certmagic"
-  fi
-  test "$(git -C "$refs/certmagic" rev-parse HEAD)" = 23f4deea4a5f1e933dbca570ae3d9ce87a6d1fe7
-  test -z "$(git -C "$refs/certmagic" status --porcelain)"
-)
+sh scripts/setup-references.sh
 ```
+
+The script creates the sibling directory and clones only missing repositories. NGINX and Caddy keep full histories for tracing fixes. NGINX ACME and CertMagic use shallow clones. Run the same command again to verify all four commits offline. A successful run prints four `Verified` lines.
+
+If a checkout differs, has local changes or lacks required history, the script stops and leaves existing work in place. Inspect that checkout before retrying. To preserve a different revision, move the affected directory aside and rerun the command. When updating a pin, change the script and table together.
 
 ### Source findings and design decisions
 
