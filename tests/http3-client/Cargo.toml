@@ -1,0 +1,9 @@
+# Independent HTTP/3 client. Keep BoringSSL out of the OpenSSL test process.
+[package]
+name = "vibegress-http3-client"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+quiche = "0.30.1"

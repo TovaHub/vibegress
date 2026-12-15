@@ -12,6 +12,7 @@ Review the implementation as well as the manuals. The optional sibling directory
 | [Caddy](https://github.com/caddyserver/caddy/tree/0d98caea58f794f88e709b1bef2880996a471bca) | `v2.11.9` | `0d98caea58f794f88e709b1bef2880996a471bca` | `../vibegress-references/caddy` |
 | [NGINX ACME](https://github.com/nginx/nginx-acme/tree/0e2edfb58fca6fa383510e8e274ac46008ef8dcd) | `v0.4.2` | `0e2edfb58fca6fa383510e8e274ac46008ef8dcd` | `../vibegress-references/nginx-acme` |
 | [CertMagic](https://github.com/caddyserver/certmagic/tree/23f4deea4a5f1e933dbca570ae3d9ce87a6d1fe7) | `v0.25.6` | `23f4deea4a5f1e933dbca570ae3d9ce87a6d1fe7` | `../vibegress-references/certmagic` |
+| [NGINX tests](https://github.com/nginx/nginx-tests/tree/7a546259fcf1445a31c3b655943f5a069cfc4151) | Untagged | `7a546259fcf1445a31c3b655943f5a069cfc4151` | `../vibegress-references/nginx-tests` |
 
 From the Vibegress root, run the [setup script](../scripts/setup-references.sh) with Git and a POSIX shell. The first run needs HTTPS access to GitHub.
 
@@ -19,7 +20,7 @@ From the Vibegress root, run the [setup script](../scripts/setup-references.sh) 
 sh scripts/setup-references.sh
 ```
 
-The script creates the sibling directory and clones only missing repositories. NGINX and Caddy keep full histories for tracing fixes. NGINX ACME and CertMagic use shallow clones. Run the same command again to verify all four commits offline. A successful run prints four `Verified` lines.
+The script creates the sibling directory and clones only missing repositories. NGINX and Caddy keep full histories for tracing fixes. NGINX ACME and CertMagic use shallow clones. NGINX tests uses an exact commit with full history. See the [assertion review](nginx-tests.md). Run the same command again to verify all five commits offline. A successful run prints five `Verified` lines.
 
 If a checkout differs, has local changes or lacks required history, the script stops and leaves existing work in place. Inspect that checkout before retrying. To preserve a different revision, move the affected directory aside and rerun the command. When updating a pin, change the script and table together.
 
@@ -69,7 +70,7 @@ For **each** defect record the following in the ledger or a linked analysis.
 
 ### Worked examples from the official [change log](https://nginx.org/en/CHANGES)
 
-These examples remain pending until there is implementation evidence. They demonstrate the level of analysis expected for the rest of the inventory.
+The [review summary](nginx-review.md) and [ledger](nginx-history.csv) record current outcomes. These examples set the level of analysis expected for the rest of the inventory.
 
 | Source ID | Historical symptom | Question for the Rust implementation | Local regression evidence to collect |
 | --- | --- | --- | --- |

@@ -1,0 +1,20 @@
+/target/
+/tests/http3-client/target/
+/.ruff_cache/
+.DS_Store
+
+# Keep local settings, service state and certificate material out of Git.
+.env
+.env.*
+!.env.example
+/state/
+/.vibegress/
+*.pem
+*.key
+*.crt
+*.der
+*.p12
+*.pfx
+*.log
+id_rsa
+id_ed25519

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "sites": [
+    {
+      "host": "demo.test",
+      "https": "local",
+      "routes": [{"prefix": "/", "upstreams": ["http://127.0.0.1:3000"]}]
+    }
+  ]
+}

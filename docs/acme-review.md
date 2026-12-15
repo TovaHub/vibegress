@@ -63,3 +63,35 @@ The last row used a separate temporary test derived from the upstream HTTP-01 ca
 ## Remaining checks
 
 Require [R14 through R16](feature-matrix.md) on the actual Linux binary, including process death, durable retry timing, bounded body reads, account recovery, two endpoints and stale results. Inspect the product lockfile, licenses and notices before distribution. Reopen selection if recovery or retry information cannot be preserved through public APIs, if an applicable issue lacks a viable fix, or if automatic account key rollover becomes mandatory. A blocking defect suspends approval even if every alternative also fails. Seek an upstream fix or replace the client at the issuer boundary. Preserve account identity, order URLs, pending key and CSR, retry deadlines and committed bundles across migration.
+
+## Integrated issuer
+
+2026-12-15, [working snapshot, host and commands](verification.md). Re-ran the released 0.8.6 source with its upstream lockfile on macOS arm64 using Cargo 1.99.1 and the commands under [isolated tests](#isolated-tests). Ten library and fourteen upstream Pebble cases passed. Pebble and its matching challenge server were built from v2.10.3. The Linux fixture uses the following build with the binaries copied into the guest home directory.
+
+```sh
+refs="$PWD/../vibegress-references"
+GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build -C "$(go env GOPATH)/pkg/mod/github.com/letsencrypt/pebble/v2@v2.10.3" -o "$refs/tools/linux/" ./cmd/pebble ./cmd/pebble-challtestsrv
+# From the Linux checkout with the same installed binary
+export VIBEGRESS_TEST_BINARY=/usr/local/bin/vibegress
+PEBBLE="$HOME/pebble" CHALLTESTSRV="$HOME/pebble-challtestsrv" cargo test --locked --test contract cases::pebble::pebble -- --exact --ignored
+cargo test --locked --test contract
+```
+
+[Issuer implementation](../src/tls/acme.rs) uses instant-acme's public HttpClient, Account and Order APIs. A single registration permit serializes first registration. The PKCS#8 account key is durable first. An existing key without an ID uses `from_key` and creates only on an explicit missing-account response. Known IDs use `from_parts`. The request adapter bounds each response to 512 KiB and the complete HTTP exchange to 12 seconds. The job budget is 120 seconds. Retry-After seconds and HTTP dates on unsuccessful responses feed the per-job deadline. The writer runs at most eight simultaneous jobs under normal operation. A potentially lost new-order reply leaves a durable attempt counter and deadline. At most three uncertain creations are attempted before operator intervention. An order URL, once known, is reopened. The saved CSR reaches `finalize_csr` only in the ready state.
+
+[Process tests](../tests/cases/https.rs) use an independent synthetic CA fixture that verifies ES256 signatures, checks both HTTP-01 endpoints when configured, signs the submitted key and holds or drops selected replies. Its ephemeral root is passed explicitly to both server and client. The separate [Pebble test](../tests/cases/pebble.rs) passed HTTP-01, trusted HTTPS and restart reuse with the installed release. It provides independent interoperability evidence. The interrupted order and simulated clock cases below used the controllable fixture.
+
+| Case | Observed |
+| --- | --- |
+| `test_journey_and_finalization_crash` | Site B was active. For A the CA accepted the CSR, held its response and the service was killed. The persisted URL was the second order and the saved private key matched its issued public key. After restart a trusted connection succeeded. There were two orders and two finalizations total, one per site, including the subsequent rollback and restart. |
+| `test_bounded_ca_and_lost_replies` | Lost registration led to an existing-account query using the same key. A lost new-order reply remained uncertain across restart with one observed attempt during the backoff. Oversized and delayed responses failed while another site issued and served. |
+| `test_renewal_and_rate_limit` | ARI renewal replaced the leaf without a revision change. A 429 response persisted a future retry time across restart. The prior valid credential remained available. Local blocking stopped new handshakes even after config rollback and restart. |
+| `test_ari_clock_and_expiry` | Three guidance reads, including changed and unusable windows, left a single issuance before expiry. A clock jump past validity stopped trusted handshakes and plaintext forwarding. |
+| `test_h2_and_provided`, `test_credential_and_route_races` | Rejected a mismatched replacement without losing the old credential. Valid replacement succeeded. A stale result for a removed site did not authorize its replacement. |
+| `test_nodes`, `deployment::mount`, `deployment::two_hosts` | Issuer held validation until propagation. Both endpoints served a matching leaf. A restarted follower rejected an older import. Fenced local recovery, rotation, block and removal were exercised separately from the cross-host connection. |
+
+The additional Linux regression suite ran with the same installed binary before the Rust migration. Five restarts with simulated wall-clock offsets 0, 80, 230, 460 and 650 seconds and discarded new-order replies led to exactly three creation attempts, no finalizations and no plaintext fallback. A separate failure at the credential content destination left the original order and key pending. After restoring storage availability and restarting, trusted HTTPS recovered with one order and one finalization.
+
+The [loopback-only Pebble comparison](verification.md#independent-local-acme-comparison) verified HTTP-01 and restart reuse on the installed binary, Caddy and NGINX with its separately loaded ACME module.
+
+Outstanding checks include exhaustive storage and kill points in key and manifest replacement, failure of individual CA polling steps, concurrent provider startup permutations, declared lifetime sampling distribution, and physical loss of a shared storage host. Local credential blocking and CA revocation are separate. No public order, external revocation or account rollover was attempted. Keep the selection conditional.

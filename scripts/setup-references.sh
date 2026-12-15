@@ -17,11 +17,18 @@ checkout() {
     history=$4
 
     if [ ! -e "$dir" ] && [ ! -L "$dir" ]; then
-        set -- --branch "$tag"
+        if [ "$tag" = untagged ]; then
+            set -- --no-checkout
+        else
+            set -- --branch "$tag"
+        fi
         if [ "$history" = shallow ]; then
             set -- "$@" --depth=1
         fi
         git -c advice.detachedHead=false clone "$@" "https://github.com/$repo.git" "$dir"
+        if [ "$tag" = untagged ]; then
+            git -C "$dir" checkout --detach "$commit"
+        fi
     fi
 
     [ -e "$dir/.git" ] || fail "$dir is not a Git checkout. Inspect it before retrying."
@@ -41,3 +48,4 @@ checkout nginx/nginx           release-1.31.11 e9b917e3736f8088f5e950cd118a97677
 checkout caddyserver/caddy     v2.11.9         0d98caea58f794f88e709b1bef2880996a471bca full
 checkout nginx/nginx-acme      v0.4.2          0e2edfb58fca6fa383510e8e274ac46008ef8dcd shallow
 checkout caddyserver/certmagic v0.25.6         23f4deea4a5f1e933dbca570ae3d9ce87a6d1fe7 shallow
+checkout nginx/nginx-tests     untagged        7a546259fcf1445a31c3b655943f5a069cfc4151 full

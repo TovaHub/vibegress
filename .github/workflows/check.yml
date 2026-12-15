@@ -1,0 +1,32 @@
+name: Check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake clang libclang-dev pkg-config libssl-dev strace libfaketime
+          rustup component add clippy rustfmt
+          echo "BINDGEN_EXTRA_CLANG_ARGS=-isystem $(cc -print-file-name=include)" >> "$GITHUB_ENV"
+      - name: Check Rust sources and the independent HTTP/3 client
+        run: |
+          test -z "$(find tests scripts -name '*.py' -print -quit)"
+          cargo fmt --check
+          cargo fmt --manifest-path tests/http3-client/Cargo.toml --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo clippy --locked --manifest-path tests/http3-client/Cargo.toml --target-dir target/http3-client --all-targets -- -D warnings
+      - run: cargo test --locked
+      - run: sh scripts/package.sh
+      - name: Check the packaged build, fault injection, timeouts and HTTP/3
+        env:
+          VIBEGRESS_TEST_BINARY: target/release/vibegress
+        run: |
+          cargo test --locked --test contract
+          cargo test --locked --test contract -- --ignored --test-threads=1 \
+            cases::https:: cases::log_sink:: cases::durability:: cases::uploads:: cases::http3::

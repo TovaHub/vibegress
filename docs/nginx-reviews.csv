@@ -1,0 +1,29 @@
+id,file,tap,coverage
+PRB,proxy_request_buffering.t,20,Length-delimited GET bodies and pipelining through a cleartext proxy
+PRC,proxy_request_buffering_chunked.t,24,Chunk framing on a streaming GET including pipelined requests and simultaneous chunks
+PRK,proxy_request_buffering_keepalive.t,3,Reusing the upstream after a response to an incomplete upload
+PRS,proxy_request_buffering_ssl.t,20,An encrypted origin hop and a second unbuffered proxy to a client-controlled origin
+H2B,h2_proxy_request_buffering.t,51,HTTP/2 DATA and H1 origin framing with declared and unknown lengths plus cancellation
+H2R,h2_proxy_request_buffering_redirect.t,3,Discard remaining DATA through an intercepted 502 and a second internal location
+H2S,h2_proxy_request_buffering_ssl.t,42,HTTP/2 DATA across an encrypted H1 origin hop with a second unbuffered proxy
+PIE,proxy_intercept_errors.t,6,Selective response interception with single and multiple authentication challenges
+H2E,h2_error_page.t,4,HTTP/2 reset and shutdown with two retained clients on local error handling
+PCH,proxy_connection_headers.t,7,Protocol-specific handling of upgrade offers and confirmed switches on HTTP/1.1 and HTTP/2
+PDH,proxy_duplicate_headers.t,11,Origin length and transfer coding errors plus field syntax and expiry precedence
+PMT,proxy_method.t,6,Preserved and rewritten origin methods with fixed and variable selection and inheritance
+PTR,proxy_trailers.t,15,Trailer delivery across two H1 locations and H2 and H3 frame sequences
+ALG,access_log.t,21,Access sink formats filters compression permissions for dynamic filenames and cache eviction
+H3P,h3_proxy.t,5,Cancel a proxied HTTP/3 request during partial response headers and observe both connections
+H3F,h3_proxy_max_temp_file_size.t,6,Delayed stream and connection credit on a one MiB HTTP/3 response with restricted and disabled temporary files
+H3H,h3_headers.t,79,QPACK indexing and capacity plus header encoding cookies sizes field validation authority and blocked requests
+PUC,proxy_upstream_cookie.t,21,Read a named cookie from a 204 response with empty values spacing quoting delimiters and repeated Set-Cookie fields
+HHM,http_headers_multi.t,51,Repeated request fields and cookies with response variables trailers and duplicate rejection
+RIP,realip.t,10,Select a trusted client address by standard or custom header and compare single-hop with recursive selection across repeated lines
+RRA,realip_remote_addr.t,6,Retain the socket address on direct and internally redirected requests including a reported address in a trusted range
+RRP,realip_remote_port.t,6,Return the client socket port with and without a forwarded port on direct and internally redirected requests
+PCK,proxy_chunked.t,5,Decode a chunked origin reply for HTTP/1.0 including unbuffered delivery and SSI capture
+PCE,proxy_chunked_extra.t,3,Stop at the final chunk across a split response followed by surplus chunks
+PEX,proxy_extra_data.t,24,Fixed length and premature EOF on GET and HEAD with buffered and streaming paths plus cache and zero length cases
+PNC,proxy_noclose.t,6,Finish known length replies independently of origin close and retain a lengthless prefix on timeout
+PWS,proxy_websocket.t,28,WebSocket handshakes and bidirectional small and large frames including a frame sent with the opening request
+PUP,proxy_upgrade.t,32,Explicit foo upgrade and batched messages with handoff bytes plus subrequest exclusion and per-session byte totals

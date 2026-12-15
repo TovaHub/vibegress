@@ -1,0 +1,188 @@
+package,version,source_commit,license,build_script,features,upstream
+anstream,1.0.1,88429fc3375ea2fa02eefbb4951dd3d6eb92c319,MIT OR Apache-2.0,False,auto default wincon,https://github.com/rust-cli/anstyle.git
+anstyle,1.0.15,88429fc3375ea2fa02eefbb4951dd3d6eb92c319,MIT OR Apache-2.0,False,default std,https://github.com/rust-cli/anstyle.git
+anstyle-parse,1.0.1,88429fc3375ea2fa02eefbb4951dd3d6eb92c319,MIT OR Apache-2.0,False,default utf8,https://github.com/rust-cli/anstyle.git
+anstyle-query,1.1.6,88429fc3375ea2fa02eefbb4951dd3d6eb92c319,MIT OR Apache-2.0,False,,https://github.com/rust-cli/anstyle.git
+anyhow,1.0.105,c89c9b82b155f701a20eb4a9d3609ad09df5a62f,MIT OR Apache-2.0,True,default std,https://github.com/dtolnay/anyhow
+arc-swap,1.9.5,c88f8bfad9e013fad3fd6e2bba26ac6b975edb55,MIT OR Apache-2.0,False,,https://github.com/vorner/arc-swap
+array-const-fn-init,0.1.1,014f6a12f7ec5725b279fdd9e676f593cf664ad2,MIT/Apache-2.0,False,,https://github.com/haraldh/array-const-fn-init
+asn1-rs,0.7.2,84c7ac4cc40616497d922c7e5730fb75cff59256,MIT OR Apache-2.0,False,datetime default std time,https://github.com/rusticata/asn1-rs.git
+asn1-rs-derive,0.6.0,f0bf28d2ce0697604110db64d89ca78bbf53ef58,MIT OR Apache-2.0,False,,https://github.com/rusticata/asn1-rs.git
+asn1-rs-impl,0.2.0,a20e5f7319c896737ad0f2557037817b91ad854f,MIT/Apache-2.0,False,,https://github.com/rusticata/asn1-rs.git
+async-trait,0.1.92,82e7e9edd60f622294373a23c0ce9c0077ad0263,MIT OR Apache-2.0,False,,https://github.com/dtolnay/async-trait
+atomic-waker,1.1.2,9969a29ccd1fe298e2df7346849c0095ba303a64,Apache-2.0 OR MIT,False,,https://github.com/smol-rs/atomic-waker
+autocfg,1.5.2,f6fab9e9151633c787c03d2ad36f27260efd74a8,Apache-2.0 OR MIT,False,,https://github.com/cuviper/autocfg
+aws-lc-rs,1.20.0,e322e42f8a70793b80699be5cfba8addb5ab66f1,ISC AND (Apache-2.0 OR ISC),True,alloc aws-lc-sys default prebuilt-nasm ring-io ring-sig-verify,https://github.com/aws/aws-lc-rs
+aws-lc-sys,0.48.0,e322e42f8a70793b80699be5cfba8addb5ab66f1,ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0),True,prebuilt-nasm,https://github.com/aws/aws-lc-rs
+base64,0.22.1,e14400697453bcc85997119b874bc03d9601d0af,MIT OR Apache-2.0,False,alloc default std,https://github.com/marshallpierce/rust-base64
+base64,0.23.1,069bf7067b949f5c0a92b6ceb82492920502f2c2,MIT OR Apache-2.0,False,alloc std,https://github.com/marshallpierce/rust-base64
+bitflags,2.13.2,80ce9b545acb0bd42150695fc351889cac1d8eb4,MIT OR Apache-2.0,False,std,https://github.com/bitflags/bitflags
+bytes,1.12.2,67edc2b999d669eb4f471aff576e213dbcb58871,MIT,False,default std,https://github.com/tokio-rs/bytes
+cc,1.14.0,5935be10609d2bbd2ad19da8d7bea6efffd12e32,MIT OR Apache-2.0,False,parallel,https://github.com/rust-lang/cc-rs
+cfg-if,1.0.5,8b0a2b0fc1fa3b3741b9e72895f390cf499fe36f,MIT OR Apache-2.0,False,,https://github.com/rust-lang/cfg-if
+cfg_aliases,0.2.2,e069ce61e00fee423ac1dbe6a897f228f1774716,MIT,False,,https://github.com/katharostech/cfg_aliases
+chacha20,0.10.2,6b236b758a0279f64d777797514813b2cb572c8b,MIT OR Apache-2.0,False,rng,https://github.com/RustCrypto/stream-ciphers
+clap,4.6.10,54fac10c7b2287eed9eff478105f86dc69aaf0a4,MIT OR Apache-2.0,False,color default derive env error-context help std suggestions usage,https://github.com/clap-rs/clap
+clap_builder,4.6.10,54fac10c7b2287eed9eff478105f86dc69aaf0a4,MIT OR Apache-2.0,False,color env error-context help std suggestions usage,https://github.com/clap-rs/clap
+clap_derive,4.6.9,487474f013d3e0cbffc911934575f7ebcc72a6d4,MIT OR Apache-2.0,False,default,https://github.com/clap-rs/clap
+clap_lex,1.1.2,db86ef6eccb2ed5ae16d3035982907692ecb10ef,MIT OR Apache-2.0,False,,https://github.com/clap-rs/clap
+cmake,0.1.58,63190697197b34e5e5cd3cabf17da4fcab348bef,MIT OR Apache-2.0,False,,https://github.com/rust-lang/cmake-rs
+colorchoice,1.0.6,88429fc3375ea2fa02eefbb4951dd3d6eb92c319,MIT OR Apache-2.0,False,,https://github.com/rust-cli/anstyle.git
+critical-section,1.2.0,ed0f84c5ca3697a2166ed76e656c958cd3915b00,MIT OR Apache-2.0,False,,https://github.com/rust-embedded/critical-section
+crossbeam-channel,0.5.17,2920c984290229ab4e0ca0452ef09e48a82063f3,MIT OR Apache-2.0,False,default std,https://github.com/crossbeam-rs/crossbeam
+crossbeam-epoch,0.9.21,2920c984290229ab4e0ca0452ef09e48a82063f3,MIT OR Apache-2.0,True,alloc default std,https://github.com/crossbeam-rs/crossbeam
+crossbeam-utils,0.8.23,2920c984290229ab4e0ca0452ef09e48a82063f3,MIT OR Apache-2.0,True,default std,https://github.com/crossbeam-rs/crossbeam
+data-encoding,2.11.1,834737d9c3dc957ce1b653959e3f35061dd77ade,MIT,False,alloc default std,https://github.com/ia0/data-encoding
+der-parser,10.0.0,79ec2d0cfe1e3ba2deb49ee1f68f984f4ef3a971,MIT OR Apache-2.0,False,bigint default num-bigint std,https://github.com/rusticata/der-parser.git
+deranged,0.5.9,aeb03a4be17fe287d5fdd509e9ae134d4b9999fc,MIT OR Apache-2.0,False,default serde,https://github.com/jhpratt/deranged
+displaydoc,0.2.7,20016487354a96b22a7b97974483ae4f51a1bddc,MIT OR Apache-2.0,False,default std,https://github.com/yaahc/displaydoc
+dunce,1.0.5,1ee29a83526c9f4c3618e1335f0454c878a54dcf,CC0-1.0 OR MIT-0 OR Apache-2.0,False,,https://gitlab.com/kornelski/dunce
+either,1.19.0,1e4326df5972eb4a0ced66cb3b67fa0c5aca8493,MIT OR Apache-2.0,False,default std,https://github.com/rayon-rs/either
+equivalent,1.0.3,4ee88130bd4ab3229e785533da2af641be22deac,Apache-2.0 OR MIT,False,,https://github.com/indexmap-rs/equivalent
+errno,0.3.15,4e3a9fc63211c0a958036dce5f9dbbeae54f8bc9,MIT OR Apache-2.0,False,default std,https://github.com/lambda-fairy/rust-errno
+fastrand,2.5.0,7a1cc2c69ebde6cb3442809213db3fe19a2cb0ba,Apache-2.0 OR MIT,False,alloc default std,https://github.com/smol-rs/fastrand
+find-msvc-tools,0.1.18,5935be10609d2bbd2ad19da8d7bea6efffd12e32,MIT OR Apache-2.0,False,,https://github.com/rust-lang/cc-rs
+fnv,1.0.7,4b4784ebfd3332dc61f0640764d6f1140e03a9ab,Apache-2.0 / MIT,False,default std,https://github.com/servo/rust-fnv
+form_urlencoded,1.2.3,ad1c66cbff6e318393d872641e30589ff9687b9c,MIT OR Apache-2.0,False,alloc std,https://github.com/servo/rust-url
+futures-channel,0.3.34,705e6b5c0f06535b1aac1cb1989a172b3d45be8c,MIT OR Apache-2.0,False,alloc default std,https://github.com/rust-lang/futures-rs
+futures-core,0.3.34,705e6b5c0f06535b1aac1cb1989a172b3d45be8c,MIT OR Apache-2.0,False,alloc default std,https://github.com/rust-lang/futures-rs
+futures-io,0.3.34,705e6b5c0f06535b1aac1cb1989a172b3d45be8c,MIT OR Apache-2.0,False,std,https://github.com/rust-lang/futures-rs
+futures-macro,0.3.34,705e6b5c0f06535b1aac1cb1989a172b3d45be8c,MIT OR Apache-2.0,False,,https://github.com/rust-lang/futures-rs
+futures-sink,0.3.34,705e6b5c0f06535b1aac1cb1989a172b3d45be8c,MIT OR Apache-2.0,False,alloc default std,https://github.com/rust-lang/futures-rs
+futures-task,0.3.34,705e6b5c0f06535b1aac1cb1989a172b3d45be8c,MIT OR Apache-2.0,False,alloc std,https://github.com/rust-lang/futures-rs
+futures-util,0.3.34,705e6b5c0f06535b1aac1cb1989a172b3d45be8c,MIT OR Apache-2.0,False,alloc async-await async-await-macro default futures-io futures-macro io memchr slab std,https://github.com/rust-lang/futures-rs
+getrandom,0.4.4,c825e843b9fc1dd4b9b678241faeb4114efc0bf3,MIT OR Apache-2.0,True,std sys_rng,https://github.com/rust-random/getrandom
+h2,0.4.21,ea0a5d529280a74f133f9b2ab7ca689f2e378820,MIT,False,,https://github.com/hyperium/h2
+h3,0.0.9,e67c8802a56c3763a42ffdd888d30506580b4a24,MIT,False,,https://github.com/hyperium/h3
+hashbrown,0.17.2,838464314d0fac9e797c9dc1da99e5a4c07c54ae,MIT OR Apache-2.0,False,,https://github.com/rust-lang/hashbrown
+heck,0.5.0,070693322aee7c5c7fbee7c9964bf8d7d3a29c96,MIT OR Apache-2.0,False,,https://github.com/withoutboats/heck
+hickory-net,0.26.4,12fd043e6b3a7d56c5a53170ed0e7c6517cb96aa,MIT OR Apache-2.0,False,tokio,https://github.com/hickory-dns/hickory-dns
+hickory-proto,0.26.4,12fd043e6b3a7d56c5a53170ed0e7c6517cb96aa,MIT OR Apache-2.0,False,access-control std,https://github.com/hickory-dns/hickory-dns
+hickory-resolver,0.26.4,12fd043e6b3a7d56c5a53170ed0e7c6517cb96aa,MIT OR Apache-2.0,False,default system-config tokio,https://github.com/hickory-dns/hickory-dns
+http,1.6.0,91b02a18413b9fe27eab7c1978953abb6445be7d,MIT OR Apache-2.0,False,default std,https://github.com/hyperium/http
+http-body,1.1.0,2fb78de9c875c364b7eb1a1a117acc3b83ffb13a,MIT,False,,https://github.com/hyperium/http-body
+http-body-util,0.1.5,07838bd97b714b95bd783cd695ebf211b67545c4,MIT,False,default,https://github.com/hyperium/http-body
+httparse,1.10.1,9f29e79f9832dbd0ae5220acb17c1866745bdecd,MIT OR Apache-2.0,True,default std,https://github.com/seanmonstar/httparse
+httpdate,1.0.4,6b44e51cc14940487fca0a12b86efab6ff082f88,MIT OR Apache-2.0,False,,https://github.com/pyfisch/httpdate
+hyper,1.13.1,16ac4b5f42b0933d95ae9782c635d5d4c7173afc,MIT,False,client default http1 http2 server,https://github.com/hyperium/hyper
+hyper-rustls,0.27.10,ce45b6b0dfdf238f9058b89feb1e3b8eaebbc5b0,Apache-2.0 OR ISC OR MIT,False,aws-lc-rs http1 http2 native-tokio rustls-native-certs rustls-platform-verifier tls12,https://github.com/rustls/hyper-rustls
+hyper-util,0.1.22,7924e45446deb477537eefa8daabdfc2c54a7c6f,MIT,False,client client-legacy default http1 http2 tokio,https://github.com/hyperium/hyper-util
+icu_collections,2.4.0,031d9e89f6a3fd26a14491e090729d46094328fd,Unicode-3.0,False,,https://github.com/unicode-org/icu4x
+icu_locale_core,2.4.0,031d9e89f6a3fd26a14491e090729d46094328fd,Unicode-3.0,False,zerovec,https://github.com/unicode-org/icu4x
+icu_normalizer,2.4.0,031d9e89f6a3fd26a14491e090729d46094328fd,Unicode-3.0,False,compiled_data,https://github.com/unicode-org/icu4x
+icu_normalizer_data,2.4.0,031d9e89f6a3fd26a14491e090729d46094328fd,Unicode-3.0,True,,https://github.com/unicode-org/icu4x
+icu_properties,2.4.0,031d9e89f6a3fd26a14491e090729d46094328fd,Unicode-3.0,False,compiled_data,https://github.com/unicode-org/icu4x
+icu_properties_data,2.4.0,031d9e89f6a3fd26a14491e090729d46094328fd,Unicode-3.0,True,,https://github.com/unicode-org/icu4x
+icu_provider,2.4.0,031d9e89f6a3fd26a14491e090729d46094328fd,Unicode-3.0,False,baked,https://github.com/unicode-org/icu4x
+idna,1.1.0,91377f48bf35011d042aa5abef9e7f2a0a625aaa,MIT OR Apache-2.0,False,alloc compiled_data default std,https://github.com/servo/rust-url/
+idna_adapter,1.2.2,1d9782f32c9e29218542b4a9411a82b35ec5c8cb,Apache-2.0 OR MIT,False,compiled_data,https://github.com/hsivonen/idna_adapter
+indexmap,2.15.0,ddc939061a3edc33f5e4d55645b0385631e81dcd,Apache-2.0 OR MIT,False,default std,https://github.com/indexmap-rs/indexmap
+instant-acme,0.8.6,ed66a878081102ce4dc3617fabedb45bbd6d3f10,Apache-2.0,False,aws-lc-rs hyper-rustls rcgen time x509-parser,https://github.com/djc/instant-acme
+ipnet,2.12.3,2993c8b05f14a72bc7c719059be1bc2117087ac3,MIT OR Apache-2.0,False,alloc default serde std,https://github.com/krisprice/ipnet
+is_terminal_polyfill,1.70.2,9ed4c24ea4e9202cb38a6564368252ed35197a08,MIT OR Apache-2.0,False,default,https://github.com/polyfill-rs/is_terminal_polyfill
+itoa,1.0.19,9339ca99a43c550b5ee36e2afe524d1c90413461,MIT OR Apache-2.0,False,,https://github.com/dtolnay/itoa
+jobserver,0.1.35,85ba04e3cf89e5c10e7b82de69f6be6dff9d3ec3,MIT OR Apache-2.0,False,,https://github.com/rust-lang/jobserver-rs
+lazy_static,1.5.1,4c1b9a170c157d679592e2682b13cc780c1db814,MIT OR Apache-2.0,False,,https://github.com/rust-lang-nursery/lazy-static.rs
+libc,0.2.191,ccc2ff4aaab962f7fde7b8edda7379c045b1ca12,MIT OR Apache-2.0,True,default std,https://github.com/rust-lang/libc
+linux-raw-sys,0.12.1,0e2918cf3e366d9c923d4ca05f169b49d826db56,Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT,False,auxvec elf errno general ioctl no_std prctl,https://github.com/sunfishcode/linux-raw-sys
+litemap,0.8.3,a14f2dad852be26bad277ae704abf27a15cbfed1,Unicode-3.0,False,,https://github.com/unicode-org/icu4x
+lock_api,0.4.14,d7828fff7b5d6327ae608e82db45f888b344449a,MIT OR Apache-2.0,False,atomic_usize default,https://github.com/Amanieu/parking_lot
+log,0.4.35,a46450ba763280c29d35b53aa8ad0ff1fc1d78d0,MIT OR Apache-2.0,False,,https://github.com/rust-lang/log
+lru-slab,0.1.3,,MIT OR Apache-2.0 OR Zlib,False,,https://github.com/Ralith/lru-slab
+memchr,2.8.4,9a179612d1a534ccd33546b9b21b44cc4ab3dfa6,Unlicense OR MIT,False,alloc default std,https://github.com/BurntSushi/memchr
+minimal-lexical,0.2.1,e997c46656ebe83e696b866bd954da1fa3f64eef,MIT/Apache-2.0,False,std,https://github.com/Alexhuszagh/minimal-lexical
+mio,1.2.6,b6b7167781c1e6627d68896793782ed19d4064fe,MIT,False,net os-ext os-poll,https://github.com/tokio-rs/mio
+moka,0.12.16,a616ec19e8d4ed938caf8b2c88090331d778d5da,(MIT OR Apache-2.0) AND Apache-2.0,False,default sync,https://github.com/moka-rs/moka
+nom,7.1.3,869f8972a4383b13cf89574fda28cb7dbfd56517,MIT,False,alloc default std,https://github.com/Geal/nom
+num-bigint,0.4.8,65330056d6c00def4c6cda78c87453f4c2a76913,MIT OR Apache-2.0,False,default std,https://github.com/rust-num/num-bigint
+num-conv,0.2.2,b022fe87ac3ad5b0d7606ea7465549eaa92efe97,MIT OR Apache-2.0,False,,https://github.com/jhpratt/num-conv
+num-integer,0.1.47,765fd9b3eb9397471d41b9f613e530f6d9d6383f,MIT OR Apache-2.0,False,i128 std,https://github.com/rust-num/num-integer
+num-traits,0.2.19,7ec3d41d39b28190ec1d42db38021107b3951f3a,MIT OR Apache-2.0,True,default i128 std,https://github.com/rust-num/num-traits
+oid-registry,0.8.1,33b20513b73ce04e1de48232beba3fa89df33b1d,MIT OR Apache-2.0,True,crypto default kdf nist_algs pkcs1 pkcs12 pkcs7 pkcs9 registry x509 x962,https://github.com/rusticata/oid-registry.git
+once_cell,1.21.4,80fe900b21f6d76c1a2ed74d3343e8a3a88c46d0,MIT OR Apache-2.0,False,alloc critical-section portable-atomic race std,https://github.com/matklad/once_cell
+openssl-probe,0.2.2,f5964f9e8994251dea150d3e82fcabca8433731c,MIT OR Apache-2.0,False,,https://github.com/rustls/openssl-probe
+parking_lot,0.12.5,d7828fff7b5d6327ae608e82db45f888b344449a,MIT OR Apache-2.0,False,default,https://github.com/Amanieu/parking_lot
+parking_lot_core,0.9.12,d7828fff7b5d6327ae608e82db45f888b344449a,MIT OR Apache-2.0,True,,https://github.com/Amanieu/parking_lot
+pem,4.0.1,f3bcf613b6a923b952f9f70885826ad97716109a,MIT,False,default std,https://github.com/jcreekmore/pem-rs.git
+percent-encoding,2.3.2,91377f48bf35011d042aa5abef9e7f2a0a625aaa,MIT OR Apache-2.0,False,alloc std,https://github.com/servo/rust-url/
+pin-project-lite,0.2.19,84b4841c36fc562b54b8c4be8f31d741cf20dc83,Apache-2.0 OR MIT,False,,https://github.com/taiki-e/pin-project-lite
+pkg-config,0.3.34,a8852cc148f8f7d504bf3a62444c298dcd3637f0,MIT OR Apache-2.0,False,,https://github.com/rust-lang/pkg-config-rs
+portable-atomic,1.15.0,e4595528211f1d53b7f4d93e528ef84b491fc871,Apache-2.0 OR MIT,True,default fallback,https://github.com/taiki-e/portable-atomic
+potential_utf,0.1.6,a14f2dad852be26bad277ae704abf27a15cbfed1,Unicode-3.0,False,zerovec,https://github.com/unicode-org/icu4x
+powerfmt,0.2.1,3dd45162a7e64d6b354675e4282d0550dce8bfc8,MIT OR Apache-2.0,False,,https://github.com/jhpratt/powerfmt
+prefix-trie,0.10.2,1f70b4d9467e45e0fb34287a7d87bc0b15b56b9d,MIT OR Apache-2.0,False,default ipnet,https://github.com/tiborschneider/prefix-trie
+proc-macro2,1.0.107,ed8a5497669cd63db33bf24646f261b012bbbc4a,MIT OR Apache-2.0,True,default proc-macro,https://github.com/dtolnay/proc-macro2
+quinn,0.11.12,eaec0db4bcb698f76df736d89938743c88a2ad5f,MIT OR Apache-2.0,True,aws-lc-rs runtime-tokio rustls-aws-lc-rs,https://github.com/quinn-rs/quinn
+quinn-proto,0.11.19,8192ed399a26a6e8f0aba43d10ec8badaa5b905e,MIT OR Apache-2.0,False,aws-lc-rs rustls-aws-lc-rs,https://github.com/quinn-rs/quinn
+quinn-udp,0.5.16,8192ed399a26a6e8f0aba43d10ec8badaa5b905e,MIT OR Apache-2.0,True,tracing,https://github.com/quinn-rs/quinn
+quote,1.0.47,723dcb47d3f0ddc896e17287c8a8d3f2ea2317d5,MIT OR Apache-2.0,True,default proc-macro,https://github.com/dtolnay/quote
+rand,0.10.5,8833a502d339ae0a6a2be6272d5404a5b6eb8d54,MIT OR Apache-2.0,False,alloc default std std_rng sys_rng thread_rng,https://github.com/rust-random/rand
+rand_core,0.10.1,5cd7df496d0bff1d95534ac8b66a2610f5bf7808,MIT OR Apache-2.0,False,,https://github.com/rust-random/rand_core
+rand_pcg,0.10.3,aeaa3f312f915fdf72f0d43af6a84197b079bf81,MIT OR Apache-2.0,False,,https://github.com/rust-random/rngs
+rcgen,0.14.12,40602321e124d9d559defcd2a38106305991714d,MIT OR Apache-2.0,False,aws_lc_rs crypto pem,https://github.com/rustls/rcgen
+resolv-conf,0.7.6,36ddfe14cc01edfd134261507a2334f3f67edbf7,MIT OR Apache-2.0,False,system,https://github.com/hickory-dns/resolv-conf
+rustc-hash,2.1.4,93e67625918674d0618cdccb664968eda1db6c48,Apache-2.0 OR MIT,False,default std,https://github.com/rust-lang/rustc-hash
+rusticata-macros,4.1.0,d6b00e821e9148bada1aa4eccc29a5948dc4ab23,MIT/Apache-2.0,False,,https://github.com/rusticata/rusticata-macros.git
+rustix,1.1.6,4a563ad698b2c20ff848515821023d2265a788d0,Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT,True,alloc default process std,https://github.com/bytecodealliance/rustix
+rustls,0.23.49,b2228364e2f5165f81be82d9d1e8f871a22cf190,Apache-2.0 OR ISC OR MIT,True,aws-lc-rs aws_lc_rs std tls12,https://github.com/rustls/rustls
+rustls-native-certs,0.8.5,4bcc4bb91d0b0bdffa49a9b3c85bb0fc03d49899,Apache-2.0 OR ISC OR MIT,False,,https://github.com/rustls/rustls-native-certs
+rustls-pki-types,1.16.0,26de75cf1eab9143c5a97faa1effca237b401b86,MIT OR Apache-2.0,False,alloc default std,https://github.com/rustls/pki-types
+rustls-platform-verifier,0.7.1,252e25161a91af476cbea620e29d277592d27ec7,MIT OR Apache-2.0,False,,https://github.com/rustls/rustls-platform-verifier
+rustls-webpki,0.103.17,7d4f8d83cc13d3f4169ef774aebb6319a376e000,ISC,False,alloc aws-lc-rs std,https://github.com/rustls/webpki
+rustversion,1.0.23,3a7c76605450b9a7299c6502a421909de9126a59,MIT OR Apache-2.0,True,,https://github.com/dtolnay/rustversion
+scopeguard,1.2.0,bb988222848d39b0b9037b29da3a3a1eb05ebf4b,MIT OR Apache-2.0,False,,https://github.com/bluss/scopeguard
+serde,1.0.230,0233d417233589e5429d6235cacdb93d738d543a,MIT OR Apache-2.0,True,default derive rc serde_derive std,https://github.com/serde-rs/serde
+serde_core,1.0.230,0233d417233589e5429d6235cacdb93d738d543a,MIT OR Apache-2.0,True,alloc rc result std,https://github.com/serde-rs/serde
+serde_derive,1.0.230,0233d417233589e5429d6235cacdb93d738d543a,MIT OR Apache-2.0,False,default,https://github.com/serde-rs/serde
+serde_json,1.0.157,fb0e0849a5f39efdf2847519d762fd130ec9f290,MIT OR Apache-2.0,True,default std,https://github.com/serde-rs/json
+shlex,2.0.1,e82b1411beb7c92871c2c078c9ab415bbcf207ef,MIT OR Apache-2.0,False,default std,https://github.com/comex/rust-shlex
+signal-hook-registry,1.4.9,f618adf1da0ba5343c946ab0a478cdf1f4dd8647,MIT OR Apache-2.0,False,,https://github.com/vorner/signal-hook
+slab,0.4.12,a1e4346070a48c936d808de75191dee5d01e433c,MIT,False,default std,https://github.com/tokio-rs/slab
+smallvec,1.16.6,347b5c346168f9648bf4298d6ed49deda7e18aeb,MIT OR Apache-2.0,False,const_generics const_new,https://github.com/smallvec/smallvec
+socket2,0.6.7,4104b6ab46442f9de31bb8452b2d78143b0cb3ee,MIT OR Apache-2.0,False,all,https://github.com/rust-lang/socket2
+stable_deref_trait,1.2.1,30002b4228f7cdee309217b6bf6eee099dda0b00,MIT OR Apache-2.0,False,,https://github.com/storyyeller/stable_deref_trait
+strsim,0.11.1,76c5a900e6e12cfc605eee5ab6e36300384c8682,MIT,False,,https://github.com/rapidfuzz/strsim-rs
+subtle,2.6.1,5457b5448b021d1da101ababbb854e6657233943,BSD-3-Clause,False,,https://github.com/dalek-cryptography/subtle
+syn,2.0.119,3295f9e9841785ac88a5e558c884854d5fb7d67f,MIT OR Apache-2.0,False,clone-impls default derive extra-traits full parsing printing proc-macro visit,https://github.com/dtolnay/syn
+syn,3.0.10,97ec37dda8a893a460066da694fd1eb7cb30538a,MIT OR Apache-2.0,False,clone-impls default derive extra-traits fold full parsing printing proc-macro visit visit-mut,https://github.com/dtolnay/syn
+sync_wrapper,1.0.3,e6c43736820be4432ffcb54567cbfede44952245,Apache-2.0,False,,https://github.com/Actyx/sync_wrapper
+synstructure,0.13.2,91ead072fa43c55f35880bd7f75a2b0eab72a04e,MIT,False,default proc-macro,https://github.com/mystor/synstructure
+synstructure,0.14.0,30cfafe36e42405e717a8e55da042a2835a698d7,MIT,False,default proc-macro,https://github.com/mystor/synstructure
+tagptr,0.2.0,a7e04904e32277eed00fa812613750a6ae891800,MIT/Apache-2.0,False,,https://github.com/oliver-giersch/tagptr.git
+thiserror,2.0.21,b1827ee06f81a7d7f954e676771e19a97f9f8e3b,MIT OR Apache-2.0,True,default std,https://github.com/dtolnay/thiserror
+thiserror-impl,2.0.21,b1827ee06f81a7d7f954e676771e19a97f9f8e3b,MIT OR Apache-2.0,False,,https://github.com/dtolnay/thiserror
+time,0.3.55,857d9c404c5b6f6cb64d1bfa604c695be3369e12,MIT OR Apache-2.0,False,alloc default formatting macros parsing serde std,https://github.com/time-rs/time
+time-core,0.1.9,5d8737c39b9170c36c99cfc1f9f49cf0c059c63a,MIT OR Apache-2.0,False,,https://github.com/time-rs/time
+time-macros,0.2.32,d1c55a454051c83e8fd2ad8431cf37b90dd6ea31,MIT OR Apache-2.0,False,formatting parsing serde,https://github.com/time-rs/time
+tinystr,0.8.5,031d9e89f6a3fd26a14491e090729d46094328fd,Unicode-3.0,False,zerovec,https://github.com/unicode-org/icu4x
+tinyvec,1.13.3,e343bbbb5a6594c9d57de718e6f232e6c0115dcb,Zlib OR Apache-2.0 OR MIT,False,alloc default,https://github.com/Lokathor/tinyvec
+tokio,1.54.2,6eb667dfcfb290b906e40949bb2eccf27a6212fc,MIT,False,bytes default fs io-util libc macros mio net rt rt-multi-thread signal signal-hook-registry socket2 sync time tokio-macros,https://github.com/tokio-rs/tokio
+tokio-macros,2.7.2,4308c74a65218e8ebea1a84e09c0ba4b0882f881,MIT,False,,https://github.com/tokio-rs/tokio
+tokio-rustls,0.26.6,8aebb7c9556ea8024c1b974b84a4a6f2e306889a,MIT OR Apache-2.0,False,aws_lc_rs tls12,https://github.com/rustls/tokio-rustls
+tokio-util,0.7.20,5ec9e6b8d5a7111fe9cd35a637bd8b4e4eb1e483,MIT,False,codec default futures-util io libc rt,https://github.com/tokio-rs/tokio
+tower-service,0.3.3,646804d77eebf072dac180cb5e1256b9ee7e0229,MIT,False,,https://github.com/tower-rs/tower
+tracing,0.1.45,d7c901a60ce5a4f4875c4952d14c9d32ca71a71c,MIT,False,std,https://github.com/tokio-rs/tracing
+tracing-core,0.1.37,0f4fd7c8b86fc730cbfbcb5ac34e5d40e4e8a160,MIT,False,std,https://github.com/tokio-rs/tracing
+try-lock,0.2.5,fd160ecd9105e8afcc43dbea450a0ef6e5128cce,MIT,False,,https://github.com/seanmonstar/try-lock
+unicode-ident,1.0.27,c1ac3afb721f3cea6527bc2255340a04d0de3ca0,(MIT OR Apache-2.0) AND Unicode-3.0,False,,https://github.com/dtolnay/unicode-ident
+untrusted,0.7.1,c3a0e38470aa35565764a68c65b75b9e2ffd732d,ISC,False,,https://github.com/briansmith/untrusted
+untrusted,0.9.0,89c8b8415f692d3803d183fc5fbf9ec08a6adcf4,ISC,False,,https://github.com/briansmith/untrusted
+url,2.5.9,ad1c66cbff6e318393d872641e30589ff9687b9c,MIT OR Apache-2.0,False,std,https://github.com/servo/rust-url
+utf8_iter,1.1.0,17ac91ec5c6e18cf31a38dc1c0a704aebd35bb1f,Apache-2.0 OR MIT,False,,https://github.com/hsivonen/utf8_iter
+utf8parse,0.2.2,ebc4a4d7259678a8626f5c269ea9348dfc3e79b2,Apache-2.0 OR MIT,False,default,https://github.com/alacritty/vte
+utf_types,1.0.0,3e8dc643be477f9f0be8cfa21e519b742649fa80,Apache-2.0 OR MIT,False,,https://github.com/hsivonen/utf_types
+uuid,1.29.3,266c044a9cd9845de011251525f45a6bee341774,Apache-2.0 OR MIT,False,default rng std v4,https://github.com/uuid-rs/uuid
+want,0.3.2,322291ce5a87c72ecfd83d383d0d7f5245cf72c6,MIT,False,,https://github.com/seanmonstar/want
+webpki-roots,1.0.12,b5d2438fce188490ae60193c187a3b0b02f61d54,CDLA-Permissive-2.0,False,,https://github.com/rustls/webpki-roots
+writeable,0.6.4,a14f2dad852be26bad277ae704abf27a15cbfed1,Unicode-3.0,False,,https://github.com/unicode-org/icu4x
+x509-parser,0.18.1,33b15d2db5a19b15c17bb15fa57b08691316ee95,MIT OR Apache-2.0,False,default,https://github.com/rusticata/x509-parser.git
+yasna,0.6.0,3c7f2ba61cfb59c478137051a7e79ad8af0e2247,MIT OR Apache-2.0,False,default std time,https://github.com/qnighy/yasna.rs
+yoke,0.8.4,031d9e89f6a3fd26a14491e090729d46094328fd,Unicode-3.0,False,derive zerofrom,https://github.com/unicode-org/icu4x
+yoke-derive,0.8.4,a59ab860d4bda548e94dfbf992d87fe1f761bc55,Unicode-3.0,False,,https://github.com/unicode-org/icu4x
+zerofrom,0.1.8,e9575f7e4b5aeddfeeb87ada5d3e715950e8233e,Unicode-3.0,False,derive,https://github.com/unicode-org/icu4x
+zerofrom-derive,0.1.8,ce235d80cf7cbd028e8bd59920420e1203b205b3,Unicode-3.0,False,,https://github.com/unicode-org/icu4x
+zeroize,1.9.2,c66481d9952cb8f363e7140c7122e3d238581ca6,Apache-2.0 OR MIT,False,alloc default,https://github.com/RustCrypto/utils
+zerotrie,0.2.5,a14f2dad852be26bad277ae704abf27a15cbfed1,Unicode-3.0,False,yoke zerofrom,https://github.com/unicode-org/icu4x
+zerovec,0.11.9,031d9e89f6a3fd26a14491e090729d46094328fd,Unicode-3.0,False,derive yoke,https://github.com/unicode-org/icu4x
+zerovec-derive,0.11.7,031d9e89f6a3fd26a14491e090729d46094328fd,Unicode-3.0,False,,https://github.com/unicode-org/icu4x
+zmij,1.0.23,7b7cc48b58028e8af7be87e94c0c1c8936f1a57c,MIT,True,,https://github.com/dtolnay/zmij

@@ -1,0 +1,516 @@
+id,line,purpose,owner,implementation,nginx,caddy,vibegress,status,history,note
+PRB-01,95,No X-Body on a GET without content,proxy,bodies,pass,pass,pass,verified-pass,,Echo receipt empty
+PRB-02,97,Preserve all ten bytes in X-Body,proxy,bodies,pass,pass,pass,verified-pass,,One exact receipt
+PRB-03,100,Keep all 1280 bytes across the header read boundary,proxy,bodies,pass,pass,pass,verified-pass,1.1.1#8,Match full header value and origin bytes
+PRB-04,103,Deliver 1280 bytes with the single buffer option,proxy,bodies,pass,pass,pass,design-difference,,Pipe streams Incoming frames and exposes no single buffer option
+PRB-05,106,Expose the original body on internal 404 redirection,proxy,bodies,pass,pass,pass,design-difference,,The echo origin returns the 404 body directly. No error interception or internal request variable
+PRB-06,111,End the 10-1280-5120 pipeline with foobar,proxy,bodies,pass,pass,pass,verified-pass,,Check all four origin receipts
+PRB-07,113,End the 1280-5120-10 pipeline with foobar,proxy,bodies,pass,pass,pass,verified-pass,,Check all four origin receipts
+PRB-08,116,Discard the first pipeline locally and send four replies,server/http,bodies,pass,pass,pass,design-difference,1.19.9#3,The fixture consumes bodies at the origin. No equivalent local return directive
+PRB-09,119,Discard the reordered pipeline locally with four replies,server/http,bodies,pass,pass,pass,design-difference,1.19.9#3,The origin handles the reordered pipeline. No local return handler
+PRB-10,125,Override file-only storage in unbuffered proxy mode,proxy,bodies,pass,pass,pass,design-difference,,The body reaches the origin in memory. No request file storage or override exists
+PRB-11,131,Establish upstream before sending any body,upstream,interactive,pass,pass,pass,verified-pass,,Accept within five seconds
+PRB-12,136,Forward 01234 before the second write,proxy,interactive,pass,pass,pass,verified-pass,,Exact first read
+PRB-13,137,Forward 56789 without repeating the prefix,proxy,interactive,pass,pass,pass,verified-pass,,Exact second read
+PRB-14,139,Return 200 after the two deferred writes,proxy,interactive,pass,pass,pass,verified-pass,,Original response expression
+PRB-15,144,Open the upstream with five bytes already supplied,upstream,interactive,pass,pass,pass,verified-pass,,Accept within five seconds
+PRB-16,149,Include exactly 01234 in the first origin read,proxy,interactive,pass,variable,pass,verified-pass,1.1.1#8,Timing-sensitive sysread
+PRB-17,150,Forward only 56789 on resume,proxy,interactive,pass,variable,pass,verified-pass,1.1.1#8,Earlier bytes must not be duplicated or delayed
+PRB-18,152,Deliver the final 200 after a preread,proxy,interactive,pass,pass,pass,verified-pass,,Original response expression
+PRB-19,lib:82,No alert after shutdown,server,check_log,pass,pass,pass,verified-pass,,Also check Rust and Go panic diagnostics
+PRB-20,lib:89,No sanitizer diagnostics in the log,server,check_log,pass,pass,pass,verified-pass,,Uninstrumented log check only
+PRC-01,96,Do not invent content when no chunk stream exists,proxy,bodies,pass,pass,pass,verified-pass,,No X-Body and one empty receipt
+PRC-02,98,Forward a ten byte chunk on GET,proxy,bodies,pass,pass,pass,verified-pass,,Unknown length framing also covered by test_streamed_get_and_head
+PRC-03,101,Deliver a 1280 byte chunk across read buffers,proxy,bodies,pass,pass,pass,verified-pass,,Exact header value and receipt
+PRC-04,104,Collect a 1280 byte chunk in one requested buffer,proxy,bodies,pass,pass,pass,design-difference,,Only the bytes are comparable. No contiguous buffering directive
+PRC-05,107,Read the dechunked body in an intercepted error page,proxy,bodies,pass,pass,pass,design-difference,,The 404 and body come directly from the fixture. No internal error rewrite
+PRC-06,112,Keep four chunked requests separate in ascending size order,proxy,bodies,pass,pass,pass,verified-pass,1.19.2#2,Four exact receipts and final foobar
+PRC-07,114,Keep four chunked requests separate with largest second,proxy,bodies,pass,pass,pass,verified-pass,1.19.2#2,Four exact receipts and final foobar
+PRC-08,117,Discard a chunked pipeline locally without losing replies,server/http,bodies,pass,pass,pass,design-difference,1.19.9#3,The origin consumes the body and returns TEST. This does not exercise local discard
+PRC-09,120,Discard reordered chunks locally and send four replies,server/http,bodies,pass,pass,pass,design-difference,1.19.9#3,Origin consumption does not exercise a local return handler
+PRC-10,126,Disable file-only handling on unbuffered chunked requests,proxy,bodies,pass,pass,pass,design-difference,,No file-only request mode. Confirmed the ten bytes on the wire
+PRC-11,132,Connect on headers before any chunk,upstream,interactive,pass,pass,pass,verified-pass,,Five second accept bound
+PRC-12,137,Receive one complete five byte chunk immediately,proxy,interactive,pass,pass,pass,verified-pass,,Preserve size and CRLF
+PRC-13,139,Read second chunk and zero terminator together,proxy,interactive,pass,variable,pass,verified-pass,,Previously split in 19 of 20 runs. The terminal marker followed the final data in 60 debug and 60 installed runs
+PRC-14,143,See final 200 on the deferred chunk path,proxy,interactive,pass,pass,pass,verified-pass,,Independent of the previous read result
+PRC-15,148,Connect on a partially supplied chunk stream,upstream,interactive,pass,pass,pass,verified-pass,,Five second accept bound
+PRC-16,153,Read first chunk together with request headers,proxy,interactive,pass,variable,pass,verified-pass,,Original single read requirement
+PRC-17,154,Read remaining chunk and terminator together after preread,proxy,interactive,pass,variable,pass,verified-pass,,Previously split in 19 of 20 runs. The second group and terminator now arrive together in 60 debug and 60 installed runs
+PRC-18,157,Receive 200 after the preread and final chunk,proxy,interactive,pass,pass,pass,verified-pass,,Response expression only
+PRC-19,162,Accept before the last group of chunks,upstream,interactive,pass,pass,pass,verified-pass,,Two initial chunks in one client write
+PRC-20,167,Coalesce first 5 and 4 byte chunks into one 9 byte chunk,proxy,interactive,pass,variable,pass,verified-pass,1.19.2#2,Wait for one connection read turn before dial. All 60 final debug and 60 installed runs passed
+PRC-21,168,Coalesce final pair and terminator into the next read,proxy,interactive,pass,variable,pass,verified-pass,1.19.2#2,Previously split in 20 of 20 runs. The second nine-byte group now includes the terminator on the same read
+PRC-22,171,Return 200 after both groups,proxy,interactive,pass,pass,pass,verified-pass,,Separate chunk_progress checks payload and terminator
+PRC-23,lib:82,No alerts after chunk tests,server,check_log,pass,pass,pass,verified-pass,,Also inspect native panic markers
+PRC-24,lib:89,No sanitizer reports in chunk logs,server,check_log,pass,pass,pass,verified-pass,,Log check without instrumentation
+PRK-01,85,Deliver the second GET after an early response to a ten byte upload,upstream/pool,keepalive,pass,pass,pass,verified-pass,1.9.10#6,HTTP/1.1 close profile. Verify empty EOF on old socket and distinct origin sockets
+PRK-02,lib:82,No connection lifecycle alerts,server,check_log,pass,pass,pass,verified-pass,,Check shutdown diagnostics
+PRK-03,lib:89,No sanitizer output on discarded uploads,server,check_log,pass,pass,pass,verified-pass,,Uninstrumented log check only
+PRS-01,120,No X-Body for an empty GET through TLS,proxy,bodies,pass,pass,pass,verified-pass,,Authenticated TLS origin
+PRS-02,122,Return ten original bytes through TLS,proxy,bodies,pass,pass,pass,verified-pass,,Exact origin receipt and header
+PRS-03,125,Return all 1280 bytes across TLS buffers,proxy,bodies,pass,pass,pass,verified-pass,1.1.1#8,Check all bytes after the second proxy
+PRS-04,128,Preserve a 1280 byte body in single buffer mode over TLS,proxy,bodies,pass,pass,pass,design-difference,,The TLS and data path run without a contiguous memory setting
+PRS-05,131,Reuse request body after intercepting a TLS origin error,proxy,bodies,pass,pass,pass,design-difference,,The test origin echoes a 404 and payload. There is no internal error interception
+PRS-06,136,Complete an ascending pipeline over encrypted origin connections,proxy,bodies,pass,pass,pass,verified-pass,,Match all four bodies and final foobar
+PRS-07,138,Complete the reordered pipeline over encrypted origin connections,proxy,bodies,pass,pass,pass,verified-pass,,Check fourth receipt after large second request
+PRS-08,141,Return four local discard responses in TLS proxy configuration,server/http,bodies,pass,pass,pass,design-difference,1.19.9#3,Original local discard never dials. Our echo consumes bodies beyond TLS
+PRS-09,144,Discard a reordered pipeline without losing a response,server/http,bodies,pass,pass,pass,design-difference,1.19.9#3,Four origin replies do not establish local discard
+PRS-10,151,Accept beyond TLS without any body data,upstream,interactive,pass,pass,pass,verified-pass,,Five second bound includes the TLS connection and second proxy
+PRS-11,156,Receive first five bytes after TLS handshake,proxy,interactive,pass,pass,pass,verified-pass,,Client waits before resuming
+PRS-12,157,Receive the second five bytes through both proxies,proxy,interactive,pass,pass,pass,verified-pass,,Exact read of 56789
+PRS-13,159,Return final 200 across TLS after deferred delivery,proxy,interactive,pass,pass,pass,verified-pass,,Unmodified Perl response assertion
+PRS-14,164,Connect with five of fifteen bytes already sent,upstream,interactive,pass,pass,pass,verified-pass,,Five second bound
+PRS-15,169,Read the preread prefix beyond TLS,proxy,interactive,pass,pass,pass,verified-pass,1.1.1#8,Single read with headers
+PRS-16,170,Forward only the next five bytes after preread,proxy,interactive,pass,pass,pass,verified-pass,,Exact 56789
+PRS-17,171,Forward the last five bytes as a third delivery,proxy,interactive,pass,pass,pass,verified-pass,,Exact abcde
+PRS-18,173,Deliver 200 across TLS after all three parts,proxy,interactive,pass,pass,pass,verified-pass,,Full final response path
+PRS-19,lib:82,No alert in the TLS chain,server,check_log,pass,pass,pass,verified-pass,,Check middle and frontend logs
+PRS-20,lib:89,No sanitizer report in the TLS chain,server,check_log,pass,pass,pass,verified-pass,,No instrumentation claim
+H2B-01,77,Open origin before ten declared bytes,upstream,h2_upload,pass,pass,pass,verified-pass,,Require origin headers
+H2B-02,78,Forward first five DATA bytes before END_STREAM,proxy,h2_upload,pass,pass,pass,verified-pass,,Exact 01234
+H2B-03,79,Forward last five bytes on stream completion,proxy,h2_upload,pass,pass,pass,verified-pass,,Exact 56789
+H2B-04,80,Return 200 after both parts,server/http,h2_upload,pass,pass,pass,verified-pass,,Check status on the originating stream
+H2B-05,83,Open declared length stream before oversized body,upstream,h2_upload,pass,pass,pass,verified-pass,,Ten bytes declared
+H2B-06,84,Forward ten valid bytes without END_STREAM,proxy,h2_upload,pass,pass,pass,verified-pass,,Exact prefix
+H2B-07,85,Prevent surplus DATA from reaching the origin,proxy,h2_upload,pass,pass,pass,verified-pass,,The four excess bytes must not cross the hop
+H2B-08,86,Return 400 for excess DATA,h2,h2_upload,pass,fail,fail,verified-failure,,PROTOCOL_ERROR stream reset verified separately by test_h2_length_reset_isolated
+H2B-09,89,Open declared length stream before a short body,upstream,h2_upload,pass,pass,pass,verified-pass,,Ten bytes declared
+H2B-10,90,Forward the valid four byte prefix,proxy,h2_upload,pass,pass,pass,verified-pass,,Exact 0123
+H2B-11,91,Do not forward a final DATA frame leaving a short body,proxy,h2_upload,pass,fail,pass,verified-pass,,The second frame would leave one missing byte
+H2B-12,92,Return 400 on premature END_STREAM,h2,h2_upload,pass,fail,fail,verified-failure,,Reset replaces response HEADERS. Sibling stream survives in test_h2_length_reset_isolated
+H2B-13,95,Start an eighteen byte stream with multiple frames,upstream,h2_upload,pass,pass,pass,verified-pass,,Require origin headers
+H2B-14,96,Forward nine bytes split after five,proxy,h2_upload,pass,pass,pass,verified-pass,,Exact first pair before resume
+H2B-15,98,Forward second split pair and end the body,proxy,h2_upload,pass,pass,pass,verified-pass,,Exact 56789many
+H2B-16,100,Return 200 after four DATA frames,server/http,h2_upload,pass,pass,pass,verified-pass,,No missing tail
+H2B-17,103,Start zero length request without immediate END_STREAM,upstream,h2_upload,pass,pass,pass,verified-pass,1.11.2#8,Check header arrival
+H2B-18,104,Emit nothing for empty nonfinal DATA,proxy,h2_upload,pass,pass,pass,verified-pass,,Observe for 200 ms
+H2B-19,105,Emit nothing for final DATA at declared length zero,proxy,h2_upload,pass,pass,pass,verified-pass,,No chunk terminator on length framing
+H2B-20,106,Complete the zero length request with 200,server/http,h2_upload,pass,pass,pass,verified-pass,,Observe final headers
+H2B-21,109,Open origin before a 1536 byte stream,upstream,h2_upload,pass,pass,pass,verified-pass,,The reference body buffer is 1024 bytes
+H2B-22,110,Deliver the first 512 bytes before the buffer boundary,proxy,h2_upload,pass,pass,pass,verified-pass,,0123 repeated 128 times
+H2B-23,112,Deliver the next 512 bytes on the boundary,proxy,h2_upload,pass,pass,pass,verified-pass,,4567 repeated 128 times
+H2B-24,114,Deliver the final 512 bytes beyond the boundary,proxy,h2_upload,pass,pass,pass,verified-pass,,89AB repeated 128 times
+H2B-25,115,Return 200 after crossing the reference buffer size,server/http,h2_upload,pass,pass,pass,verified-pass,,All three writes completed
+H2B-26,118,Accept a request before a fragmented DATA frame,upstream,h2_upload,pass,pass,pass,verified-pass,,Origin headers required
+H2B-27,119,Reassemble a DATA frame split at wire offset 14,h2,h2_upload,pass,pass,pass,verified-pass,,All ten bytes exactly once
+H2B-28,120,Return 200 after fragmented DATA,server/http,h2_upload,pass,pass,pass,verified-pass,,Check final status
+H2B-29,125,Open unknown length GET before DATA,upstream,h2_upload,pass,pass,pass,verified-pass,,Unbuffered headers on H1
+H2B-30,126,Translate five bytes to a complete H1 chunk,proxy,h2_upload,pass,fail,pass,verified-pass,,Caddy split the first byte separately
+H2B-31,128,Translate the last five bytes and append the terminal chunk,proxy,h2_upload,pass,pass,pass,verified-pass,,Check CRLF and terminator
+H2B-32,130,Return 200 after H2 to H1 chunk translation,server/http,h2_upload,pass,pass,pass,verified-pass,,Final status
+H2B-33,133,Start H1 chunked origin before three buffered writes,upstream,h2_upload,pass,pass,pass,verified-pass,,No content length
+H2B-34,134,Encode the first 512 bytes as one size 200 hex chunk,proxy,h2_upload,pass,fail,pass,verified-pass,,Check exact data and framing
+H2B-35,136,Encode second 512 bytes at the 1024 byte boundary,proxy,h2_upload,pass,pass,pass,verified-pass,,No terminator yet
+H2B-36,138,Encode the third 512 bytes with a terminal chunk,proxy,h2_upload,pass,pass,pass,verified-pass,,End after the boundary
+H2B-37,141,Complete chunked boundary case with 200,server/http,h2_upload,pass,pass,pass,verified-pass,,Status only
+H2B-38,144,Start chunk translation of multiple DATA frames,upstream,h2_upload,pass,pass,pass,verified-pass,,Initial origin headers
+H2B-39,145,Combine first split DATA pair into one nine byte chunk,proxy,h2_upload,pass,fail,pass,verified-pass,1.19.2#2,Queued frames combined on three debug repeats and the installed build
+H2B-40,147,Combine second split DATA pair before the terminator,proxy,h2_upload,pass,pass,pass,verified-pass,1.19.2#2,Second pair combined with the terminal chunk on three debug repeats and the installed build
+H2B-41,150,Return 200 after split chunked DATA,server/http,h2_upload,pass,pass,pass,verified-pass,,Independent status assertion
+H2B-42,153,Start an unknown length stream with empty DATA,upstream,h2_upload,pass,pass,pass,verified-pass,,Require origin headers
+H2B-43,154,Suppress empty DATA before END_STREAM,proxy,h2_upload,pass,pass,pass,verified-pass,,No premature terminal chunk in 200 ms
+H2B-44,155,Send one zero chunk on final empty DATA,proxy,h2_upload,pass,pass,pass,verified-pass,,Exact empty trailer section
+H2B-45,156,Return 200 for the empty chunked body,server/http,h2_upload,pass,pass,pass,verified-pass,,Status on original stream
+H2B-46,159,Begin chunked forwarding before fragmented DATA,upstream,h2_upload,pass,pass,pass,verified-pass,,Check header receipt
+H2B-47,160,Decode ten bytes from chunks after a split at offset 14,proxy,h2_upload,pass,pass,pass,verified-pass,,Use the upstream http_content helper
+H2B-48,162,Return 200 after fragmented unknown length DATA,server/http,h2_upload,pass,pass,pass,verified-pass,,Final status
+H2B-49,176,Keep another connection responsive after partial DATA and close,server,h2_interrupt,pass,pass,pass,verified-pass,1.11.2#7,Second connection receives frames after PING
+H2B-50,lib:82,No alerts from HTTP/2 handling,server,check_log,pass,pass,pass,verified-pass,,Checked after process exit
+H2B-51,lib:89,No sanitizer diagnostics after HTTP/2 handling,server,check_log,pass,pass,pass,verified-pass,,No instrumented build claim
+H2R-01,88,Discard remaining DATA while intercepting 502 and internally redirecting to a 200 location,proxy,h2_interrupt,pass,variable,pass,verified-pass,,Caddy sometimes returned 502. One initial request and one bodyless page. No late suffix and no replay on either path
+H2R-02,lib:82,No alert after redirect or early reply,server,check_log,pass,pass,pass,verified-pass,,Shutdown diagnostics only
+H2R-03,lib:89,No sanitizer output after the error path,server,check_log,pass,pass,pass,verified-pass,,Log check only
+H2S-01,110,Open the cleartext sink through the verified TLS relay,upstream,h2_upload,pass,pass,pass,verified-pass,,Ten bytes declared
+H2S-02,111,Deliver the first five bytes before the next DATA frame,proxy,h2_upload,pass,pass,pass,verified-pass,,Exact 01234 beyond TLS
+H2S-03,112,Deliver the second five bytes without duplicating the first,proxy,h2_upload,pass,pass,pass,verified-pass,,Exact 56789 beyond TLS
+H2S-04,113,Return 200 for the declared length TLS path,server/http,h2_upload,pass,pass,pass,verified-pass,,Check response headers
+H2S-05,116,Open the TLS origin chain with 1536 bytes declared,upstream,h2_upload,pass,pass,pass,verified-pass,,Two configured buffer sizes in original
+H2S-06,117,Forward 512 bytes up to the first reference boundary,proxy,h2_upload,pass,pass,pass,verified-pass,,0123 repeated 128 times
+H2S-07,118,Reach 1024 bytes at the relay boundary,proxy,h2_upload,pass,pass,pass,verified-pass,,4567 repeated 128 times
+H2S-08,119,Forward final 512 bytes beyond both boundaries,proxy,h2_upload,pass,pass,pass,verified-pass,,89AB repeated 128 times
+H2S-09,120,Complete the three TLS writes with 200,server/http,h2_upload,pass,pass,pass,verified-pass,,Observe response on the same H2 stream
+H2S-10,123,Open the TLS origin for four DATA frames,upstream,h2_upload,pass,pass,pass,verified-pass,,Eighteen declared bytes
+H2S-11,124,Deliver first split pair across TLS before resume,proxy,h2_upload,pass,pass,pass,verified-pass,,Exact 01234many
+H2S-12,126,Deliver second pair and END_STREAM across TLS,proxy,h2_upload,pass,pass,pass,verified-pass,,Exact 56789many
+H2S-13,128,Receive 200 after split DATA and TLS,server/http,h2_upload,pass,pass,pass,verified-pass,,Final headers
+H2S-14,131,Send headers through TLS on a zero length request,upstream,h2_upload,pass,pass,pass,verified-pass,1.11.2#8,Do not wait for content
+H2S-15,132,No bytes for intermediate empty DATA at length zero,proxy,h2_upload,pass,pass,pass,verified-pass,,200 ms observation
+H2S-16,133,No bytes for final empty DATA at length zero,proxy,h2_upload,pass,pass,pass,verified-pass,,No spurious H1 chunk framing
+H2S-17,134,Return 200 after declared empty stream over TLS,server/http,h2_upload,pass,pass,pass,verified-pass,,Check final headers
+H2S-18,137,Establish the TLS relay before a split frame,upstream,h2_upload,pass,pass,pass,verified-pass,,Headers observed at sink
+H2S-19,138,Reassemble length ten DATA after transport split at 14,h2,h2_upload,pass,pass,pass,verified-pass,,Ten exact bytes
+H2S-20,139,Receive 200 after the fragmented transfer through TLS,server/http,h2_upload,pass,pass,pass,verified-pass,,Original response check
+H2S-21,144,Open the TLS relay with no declared body length,upstream,h2_upload,pass,pass,pass,verified-pass,,Require sink headers
+H2S-22,145,Read the first five byte chunk from the relay,proxy,h2_upload,pass,pass,pass,verified-pass,,H1 chunk at final sink
+H2S-23,147,Read the second five byte chunk and terminator through TLS,proxy,h2_upload,pass,pass,pass,verified-pass,,Complete wire framing
+H2S-24,149,Return 200 after two chunks on the encrypted chain,server/http,h2_upload,pass,pass,pass,verified-pass,,Response only
+H2S-25,152,Start chunked body before three 256 byte writes,upstream,h2_upload,pass,pass,pass,verified-pass,,No length field
+H2S-26,153,Deliver a 100 hex chunk below the first boundary,proxy,h2_upload,pass,variable,pass,verified-pass,,0123 repeated 64 times. Caddy split the read in one run
+H2S-27,155,Deliver another 100 hex chunk at the 512 byte boundary,proxy,h2_upload,pass,pass,pass,verified-pass,,4567 repeated 64 times
+H2S-28,157,Deliver the final 100 hex chunk followed by zero,proxy,h2_upload,pass,pass,pass,verified-pass,,89AB repeated 64 times
+H2S-29,160,Return 200 after crossing the 512 byte boundary,server/http,h2_upload,pass,pass,pass,verified-pass,,Check final headers
+H2S-30,163,Open the encrypted chain for two pairs of DATA frames,upstream,h2_upload,pass,pass,pass,verified-pass,,No length declared
+H2S-31,164,Read a nine byte chunk for the first pair at the sink,proxy,h2_upload,pass,pass,pass,verified-pass,1.19.2#2,The shared NGINX TLS relay can coalesce frames
+H2S-32,166,Read the second nine byte chunk and zero at the sink,proxy,h2_upload,pass,pass,pass,verified-pass,1.19.2#2,This does not prove first hop coalescing
+H2S-33,169,Return 200 after both pairs through the TLS relay,server/http,h2_upload,pass,pass,pass,verified-pass,,Check final status
+H2S-34,172,Send headers before empty unknown length DATA,upstream,h2_upload,pass,pass,pass,verified-pass,,Headers beyond TLS
+H2S-35,173,Send nothing on intermediate empty DATA,proxy,h2_upload,pass,pass,pass,verified-pass,,No wire bytes in 200 ms
+H2S-36,174,Send only the terminal chunk on empty END_STREAM,proxy,h2_upload,pass,pass,pass,verified-pass,,Exact zero chunk and empty trailers
+H2S-37,175,Receive 200 after the empty chunked stream through TLS,server/http,h2_upload,pass,pass,pass,verified-pass,,Observe response headers
+H2S-38,178,Open the encrypted chain for fragmented unknown length DATA,upstream,h2_upload,pass,pass,pass,verified-pass,,Wait for sink headers
+H2S-39,179,Recover ten bytes after a split at wire offset 14,proxy,h2_upload,pass,pass,pass,verified-pass,,Use the original chunk decoder at the sink
+H2S-40,181,Return 200 after the last fragmented frame,server/http,h2_upload,pass,pass,pass,verified-pass,,Check final status
+H2S-41,lib:82,No alerts after H2 and TLS relay exchanges,server,check_log,pass,pass,pass,verified-pass,,Check both processes
+H2S-42,lib:89,No sanitizer error logged in either process,server,check_log,pass,pass,pass,verified-pass,,Check log markers without instrumentation
+PIE-01,86,Preserve 404 body when the status is outside the error policy,proxy,interception,pass,pass,pass,verified-pass,,SEE-THIS remains visible
+PIE-02,90,Replace an origin 500 body but retain the status,proxy,interception,pass,pass,pass,verified-pass,1.15.4#5,Origin sends different content from the text policy
+PIE-03,91,Preserve the authentication challenge with an intercepted 401,proxy/headers,interception,pass,pass,pass,verified-pass,0.1.39#2,Independent client confirms exact foo challenge and body
+PIE-04,97,Keep both challenge fields in order after a 401 replacement,proxy/headers,interception,pass,pass,pass,verified-pass,1.23.0#4,Independent client checks two separate values foo and bar plus the no-challenge case
+PIE-05,lib:82,No alerts after the intercepted replies,server,check_log,pass,pass,pass,verified-pass,,Shutdown diagnostics only
+PIE-06,lib:89,No sanitizer output on intercepted replies,server,check_log,pass,pass,pass,verified-pass,,Log check only
+H2E-01,78,Reset the correct stream on a missing scheme with a 400 to 444 handler,h2,h2_error,pass,pass,pass,design-difference,1.15.4#4,The protocol layer resets the stream directly. Only NGINX routes a local 400 to its 444 action
+H2E-02,89,Reset the stream for a lowercase method under that same policy,server/http,h2_error,pass,pass,pass,verified-pass,1.23.4#9,Opt-in uppercase-or-close resets the stream for foo. test_method_policy confirms later streams still work
+H2E-03,lib:82,Exit without socket alerts while both client sockets are held,server,check_log,pass,pass,pass,verified-pass,1.23.4#9,The Perl lifecycle callback waited for actual server exit
+H2E-04,lib:89,No sanitizer output at shutdown with the clients held,server,check_log,pass,pass,pass,verified-pass,,Log check only
+PCH-01,71,Keep the upgrade offer in an H1 200 response,proxy/headers,origin_headers,pass,fail,pass,verified-pass,,Origin advertises WebSocket without activating a tunnel
+PCH-02,72,Keep the upgrade offer in an H1 426 response,proxy/headers,origin_headers,pass,fail,pass,verified-pass,,Original Upgrade Required reply with advertisement
+PCH-03,73,Keep the upgrade field in a solicited H1 101,proxy/upgrade,origin_headers,pass,pass,pass,verified-pass,1.5.11#4,The Perl origin closes after switching
+PCH-04,81,Strip upgrade from an H2 200,proxy/headers,origin_headers,pass,pass,pass,verified-pass,1.31.3#12,H2 status plus absence of the field
+PCH-05,82,Strip upgrade from an H2 426,proxy/headers,origin_headers,pass,pass,pass,verified-pass,1.31.3#12,Required status without hop field
+PCH-06,lib:82,No shutdown alerts after the protocol switches,server,check_log,pass,pass,pass,verified-pass,,Real process stop
+PCH-07,lib:89,No sanitizer diagnostics in the upgrade run,server,check_log,pass,pass,pass,verified-pass,,Log check only
+PDH-01,58,Accept a normal zero length origin reply,upstream/pool,origin_headers,pass,pass,pass,verified-pass,,Baseline before faults
+PDH-02,60,Reject invalid length with 502,upstream/pool,origin_headers,pass,pass,pass,verified-pass,,Hyper rejected the field during decode
+PDH-03,61,Reject repeated identical length with 502,upstream/pool,origin_headers,pass,fail,pass,verified-pass,,The stricter origin policy rejects repeated lengths exposed by Hyper
+PDH-04,62,Reject an unknown transfer coding with 502,upstream/pool,origin_headers,pass,pass,pass,verified-pass,,Do not expose an undecoded coding
+PDH-05,64,Reject duplicate transfer coding with 502,upstream/pool,origin_headers,pass,pass,pass,verified-pass,,Two chunked fields rejected before the client receives headers
+PDH-06,66,Reject length then transfer coding with 502,upstream/pool,origin_headers,pass,fail,fail,verified-failure,,Hyper drops the length before the response is exposed. Observed 200
+PDH-07,68,Reject transfer coding then length with 502,upstream/pool,origin_headers,pass,fail,fail,verified-failure,,The reverse order also produced 200
+PDH-08,74,Reject origin header without a colon with 502,upstream/pool,origin_headers,pass,pass,pass,verified-pass,1.31.9#11,Active version guard and real Perl origin
+PDH-09,78,Keep the first Expires and suppress the second,proxy/headers,origin_headers,pass,fail,pass,verified-pass,,Only field name case is normalized. Negative match on bar remains
+PDH-10,lib:82,No alerts after origin header failures,server,check_log,pass,pass,pass,verified-pass,,Shutdown required after all nine requests
+PDH-11,lib:89,No sanitizer output on field rejection,server,check_log,pass,pass,pass,verified-pass,,Log check only
+PMT-01,74,Preserve the default GET method,proxy,methods,pass,pass,pass,verified-pass,,Also verify the method and path on the backend
+PMT-02,77,Replace GET with a fixed POST,proxy,methods,pass,pass,pass,verified-pass,1.3.12#4,Typed method passed to the upstream request encoder
+PMT-03,80,Obtain POST from the method query field,proxy,methods,pass,pass,pass,verified-pass,1.11.6#5,The route permits only explicitly listed values
+PMT-04,83,Use the parent method on the child path,proxy,methods,pass,pass,pass,verified-pass,1.3.12#4,The prefix route applies to its child without a second lookup
+PMT-05,lib:82,No alerts at shutdown after four method selections,server,check_log,pass,pass,pass,verified-pass,,Real process stop
+PMT-06,lib:89,No sanitizer output on method overrides,server,check_log,pass,pass,pass,verified-pass,,Log check only
+PTR-01,104,Match H1 data and both trailers in the original order,proxy/pipe,response_trailers,pass,fail,pass,verified-pass,1.27.2#4,Caddy put X-Another first. Only NGINX enables response buffering here
+PTR-02,105,Repeat the H1 order check with buffering disabled,proxy/pipe,response_trailers,pass,fail,pass,verified-pass,1.27.2#4,The same two names and values follow SEE-THIS
+PTR-03,123,Require H2 status 200 on the first HEADERS,server/http,response_trailers,pass,pass,pass,verified-pass,,Original frame helper
+PTR-04,124,Require H2 HEADERS flags 4,server/http,response_trailers,pass,pass,pass,verified-pass,,No END_STREAM on initial headers
+PTR-05,127,Require one H2 DATA payload containing SEE-THIS,proxy/pipe,response_trailers,pass,pass,pass,verified-pass,,Exact data
+PTR-06,128,Require H2 DATA flags 0,server/http,response_trailers,pass,pass,pass,verified-pass,,Body does not terminate the stream
+PTR-07,131,Check x-trailer equals foo in the final HEADERS,proxy/pipe,response_trailers,pass,pass,pass,verified-pass,1.27.2#4,Declared and negotiated
+PTR-08,132,Check x-another equals bar in the final HEADERS,proxy/pipe,response_trailers,pass,pass,pass,verified-pass,1.27.2#4,Second field preserved
+PTR-09,133,Check H2 trailer HEADERS flags 5,server/http,response_trailers,pass,pass,pass,verified-pass,,Both END_HEADERS and END_STREAM
+PTR-10,149,Require H3 status 200,server,response_trailers,pass,pass,pass,verified-pass,,Verified using QUIC with explicit SNI
+PTR-11,152,Require one H3 DATA payload containing SEE-THIS,server,response_trailers,pass,pass,pass,verified-pass,,Original SEE-THIS DATA before trailers
+PTR-12,155,Check x-trailer equals foo on H3,server,response_trailers,pass,pass,pass,verified-pass,1.27.2#4,First H3 trailing field preserved
+PTR-13,156,Check x-another equals bar on H3,server,response_trailers,pass,pass,pass,verified-pass,1.27.2#4,Second H3 trailing field preserved
+PTR-14,lib:82,No shutdown alerts after trailer traffic,server,check_log,pass,pass,pass,verified-pass,,All three protocol runs covered
+PTR-15,lib:89,No sanitizer output after trailer traffic,server,check_log,pass,pass,pass,verified-pass,,Log check only for the exercised protocols
+ALG-01,209,Read the compressed record after the flush interval,telemetry,access_log,baseline-only,unadapted,missing,missing,,No timed gzip access sink
+ALG-02,219,Use the combined default and suppress the nested disabled location,telemetry,access_log,baseline-only,unadapted,different,design-difference,,R17 keeps one structured outcome per request without a raw request line
+ALG-03,227,Select only good and work with truthy single query values,telemetry,access_log,baseline-only,unadapted,missing,missing,,No filter on a secondary sink
+ALG-04,240,Combine two query inputs and retain exactly six records,telemetry,access_log,baseline-only,unadapted,missing,missing,,No compound condition on a secondary sink
+ALG-05,245,Allow two distinct filters on a buffered destination,telemetry,access_log,baseline-only,unadapted,missing,missing,,No independently filtered destination sharing a buffer
+ALG-06,250,Deliver the multi record to the first file,telemetry,access_log,baseline-only,unadapted,missing,missing,,Only a process stderr sink
+ALG-07,254,Deliver an identical record to the second file,telemetry,access_log,baseline-only,unadapted,missing,missing,,No simultaneous file sinks
+ALG-08,256,Apply the long line format to the third file,telemetry,access_log,baseline-only,unadapted,missing,missing,,No custom format for an additional sink
+ALG-09,260,Create the literal zero destination for logname=0,telemetry,access_log,baseline-only,unadapted,different,design-difference,,Only operators control descriptors. Request parameters cannot select a writable pathname
+ALG-10,261,Write to a filename supplied by the query,telemetry,access_log,baseline-only,unadapted,different,design-difference,,Request input cannot select a filesystem destination
+ALG-11,263,Match both peer and local addresses and ports,telemetry,access_log,baseline-only,unadapted,missing,missing,,Socket address fields are unavailable in the outcome schema
+ALG-12,270,Escape all four bytes of the binary IPv4 address,telemetry,access_log,baseline-only,unadapted,missing,missing,,No binary client address or corresponding hex encoder
+ALG-13,274,Escape quotes and controls in the decoded path by default,telemetry,access_log,baseline-only,unadapted,different,design-difference,,R17 omits the raw path and query in every format
+ALG-14,276,Emit an unescaped URI with raw control bytes,telemetry,access_log,baseline-only,unadapted,different,design-difference,,R17 omits the request path and keeps JSON records line delimited
+ALG-15,278,Encode the same path and argument using JSON escapes,telemetry,access_log,baseline-only,unadapted,different,design-difference,,R17 prohibits logging these request values even escaped
+ALG-16,284,Reopen the evicted LRU destination after the directory move,telemetry,access_log,baseline-only,unadapted,different,design-difference,,No cache of request-selected descriptors under a renamed directory
+ALG-17,285,Leave the once-used file below the cache threshold,telemetry,access_log,baseline-only,unadapted,different,design-difference,,A single inherited descriptor has no per-query minimum-use threshold
+ALG-18,286,Continue writing the first cached descriptor across the rename,telemetry,access_log,baseline-only,unadapted,different,design-difference,,The operator supplies stderr. Requests cannot pin arbitrary cached paths
+ALG-19,287,Continue writing the second cached descriptor across the rename,telemetry,access_log,baseline-only,unadapted,different,design-difference,,A second request-selected descriptor would violate the same filesystem boundary
+ALG-20,lib:82,No shutdown alerts after the 39 access requests,server,check_log,pass,pass,pass,verified-pass,0.3.8#10,All 39 reached the origin. All 39 redacted Vibegress outcomes parsed
+ALG-21,lib:89,No sanitizer output in the access request run,server,check_log,pass,pass,pass,verified-pass,,Log search only
+H3P-01,100,Observe RESET_STREAM following STOP_SENDING,server/http3,h3_cancel,pass,pass,pass,verified-pass,,Original client sends 0x010c after 100 ms
+H3P-02,105,Record 499 on the cancelled client request,telemetry,h3_cancel,pass,pass,pass,verified-pass,,Failed with 200 before wiring the send stop into request cancellation
+H3P-03,106,Prove that the slow backend did not complete a 200,server/http3,h3_cancel,pass,pass,pass,verified-pass,,Origin observed disconnect before sending remaining headers and body. Previously it completed
+H3P-04,lib:82,No shutdown alert following stream cancellation,server,check_log,pass,pass,pass,verified-pass,,Each process exited cleanly
+H3P-05,lib:89,No sanitizer output on cancellation,server,check_log,pass,pass,pass,verified-pass,,Log search only
+H3F-01,106,Check only X bytes after resuming the first response,server/http3,h3_flow,pass,pass,pass,verified-pass,,NGINX has a 4 KiB temporary file cap. Vibegress streams without disk buffering
+H3F-02,107,Require all 1048576 bytes after the credit update,server/http3,h3_flow,pass,pass,pass,verified-pass,,The peer may initiate a key update during delivery
+H3F-03,120,Check only X bytes with temporary files disabled,server/http3,h3_flow,pass,pass,pass,verified-pass,,Same request path and timing on all three binaries
+H3F-04,121,Require 1048576 bytes on the second response,server/http3,h3_flow,pass,pass,pass,verified-pass,,Original delayed stream and connection credit
+H3F-05,lib:82,No alerts after shutdown with two large responses,server,check_log,pass,pass,pass,verified-pass,,Both origin paths observed
+H3F-06,lib:89,No sanitizer output on delayed credit,server,check_log,pass,pass,pass,verified-pass,,Log search only
+H3H-01,159,Decode an indexed static root path,server/http3,h3_fields,pass,pass,pass,verified-pass,,Root path decoded at the origin
+H3H-02,170,Resolve a literal dynamic path insertion,server/http3,,pass,unadapted,missing,missing,,Stateless h3 decoder cannot resolve /foo
+H3H-03,181,Resolve a Huffman dynamic insertion,server/http3,,pass,unadapted,missing,missing,,Dynamic /bar unavailable
+H3H-04,191,Refer back to an older dynamic path,server/http3,,pass,unadapted,missing,missing,,Earlier /foo entry unavailable
+H3H-05,202,Insert /qux using a static name reference,server/http3,,pass,unadapted,missing,missing,,No encoder instruction processing for request inserts
+H3H-06,213,Insert /corge using a dynamic name reference,server/http3,,pass,unadapted,missing,missing,,No dynamic name table
+H3H-07,224,Insert /grault with a Huffman name reference,server/http3,,pass,unadapted,missing,missing,,No dynamic field insertion
+H3H-08,238,Decode /foo using a post-base index,server/http3,,pass,unadapted,missing,missing,,No post-base dynamic reference
+H3H-09,251,Accept literal values with static names,server/http3,h3_fields,pass,pass,pass,verified-pass,,Static name references accepted
+H3H-10,262,Decode Huffman values on name references,server/http3,h3_fields,pass,fail,pass,verified-pass,1.31.8#4,Huffman control accepted
+H3H-11,273,Accept a never-indexed name reference,server/http3,h3_fields,pass,pass,pass,verified-pass,,Never-indexed name reference accepted
+H3H-12,285,Reference a dynamic name with value X-Baz,server/http3,,pass,unadapted,missing,missing,,Requires the preceding X-Bar insertion
+H3H-13,300,Resolve X-Baz from a post-base name,server/http3,,pass,unadapted,missing,missing,,No dynamic reference after base
+H3H-14,311,Resolve Huffman X-Baz via post-base name,server/http3,,pass,unadapted,missing,missing,,No referenced dynamic name
+H3H-15,322,Decode a never-indexed post-base name,server/http3,,pass,unadapted,missing,missing,,Requires dynamic X-Foo entry
+H3H-16,335,Decode literal names and values,server/http3,h3_fields,pass,pass,pass,verified-pass,,All literal fields accepted
+H3H-17,346,Decode Huffman literal names and values,server/http3,h3_fields,pass,fail,pass,verified-pass,1.31.8#4,Huffman literal fields accepted
+H3H-18,357,Accept never-indexed literals,server/http3,h3_fields,pass,pass,pass,verified-pass,,Never-indexed literal fields accepted
+H3H-19,371,Reflect five uncommon characters unchanged,server/http3,h3_fields,pass,pass,pass,verified-pass,,Uncommon characters decoded intact
+H3H-20,372,Keep the long Huffman representation out of the response,server/http3,h3_fields,pass,fail,fail,verified-failure,,Encoded form did not contain the required literal bytes
+H3H-21,387,Reflect five common characters unchanged,server/http3,h3_fields,pass,pass,pass,verified-pass,,Decoded value matched
+H3H-22,388,Huffman compress the five common characters,server/http3,h3_fields,pass,pass,pass,verified-pass,,Literal representation absent with a correct decoded value
+H3H-23,405,Round trip the complete input field alphabet,server/http3,h3_fields,pass,fail,fail,verified-failure,1.31.8#4,No response header with the complete field alphabet
+H3H-24,406,Check the compressed representation of the broad alphabet,server/http3,h3_fields,pass,fail,fail,verified-failure,1.31.8#4,Negative byte search passed vacuously without the required reflected field. No credit
+H3H-25,424,Insert X-Bar at capacity 64,server/http3,,pass,unadapted,missing,missing,,Dynamic capacity is zero
+H3H-26,436,Replace X-Bar with X-Baz at capacity 64,server/http3,,pass,unadapted,missing,missing,,No resident entry to replace
+H3H-27,447,Cancel the request that references the evicted entry,server/http3,,pass,unadapted,missing,missing,,No eviction or decoder cancellation for stale dynamic entries
+H3H-28,463,Retain the referenced name while eviction occurs,server/http3,,pass,unadapted,missing,missing,,No dynamic insertion with reference
+H3H-29,477,Duplicate an entry through eviction,server/http3,,pass,unadapted,missing,missing,,No dynamic duplication
+H3H-30,485,Close with stream error on capacity 4097,server/http3,,pass,unadapted,missing,missing,,No negotiated 4096-byte QPACK table
+H3H-31,504,Read cookie a from repeated Cookie lines,proxy/headers,h3_fields,pass,pass,pass,verified-pass,0.7.22#2,Request field a matched b
+H3H-32,506,Read cookie c from the second field,proxy/headers,h3_fields,pass,pass,pass,verified-pass,0.7.22#2,Second request field c matched d
+H3H-33,508,Combine split cookies with semicolon and space,proxy/headers,h3_fields,pass,pass,pass,verified-pass,,Failed with two lines before joining. The origin now receives one ordered value
+H3H-34,530,Forward one joined Cookie line to the application,proxy/headers,h3_fields,pass,pass,pass,verified-pass,,One combined line reached the application
+H3H-35,532,Suppress the second Cookie field after joining,proxy/headers,h3_fields,pass,pass,pass,verified-pass,,Second cookie line absent
+H3H-36,534,Supply extracted cookie a on the upstream request,proxy/headers,h3_fields,pass,pass,pass,verified-pass,0.7.22#2,X-Cookie-a reached the origin
+H3H-37,536,Supply extracted cookie c on the upstream request,proxy/headers,h3_fields,pass,pass,pass,verified-pass,0.7.22#2,X-Cookie-c reached the origin
+H3H-38,546,Preserve the first Set-Cookie value,proxy/headers,h3_fields,pass,pass,pass,verified-pass,,First Set-Cookie retained
+H3H-39,548,Preserve the second Set-Cookie value,proxy/headers,h3_fields,pass,pass,pass,verified-pass,,Second Set-Cookie retained
+H3H-40,558,Forward origin Set-Cookie a=b,proxy/headers,h3_fields,pass,pass,pass,verified-pass,,First upstream response line preserved
+H3H-41,560,Forward origin Set-Cookie c=d,proxy/headers,h3_fields,pass,pass,pass,verified-pass,,Second upstream response line preserved
+H3H-42,562,Extract upstream cookie a to a response field,proxy/headers,h3_fields,pass,fail,pass,verified-pass,1.7.1#1,X-UC-a matched b
+H3H-43,564,Extract upstream cookie c to a response field,proxy/headers,h3_fields,pass,fail,pass,verified-pass,1.7.1#1,X-UC-c matched d
+H3H-44,580,Accept a dynamic name of length 511,server/http3,,pass,unadapted,missing,missing,,Requires dynamic storage with 512-byte field cap
+H3H-45,593,Accept a dynamic name of length 512,server/http3,,pass,unadapted,missing,missing,,Inclusive field threshold unavailable
+H3H-46,606,Close on a dynamic name of length 513,server/http3,,pass,unadapted,missing,missing,,No per-name cap on dynamic inserts
+H3H-47,621,Accept a dynamic value of length 511,server/http3,,pass,unadapted,missing,missing,,No dynamic value below the field threshold
+H3H-48,634,Accept a dynamic value of length 512,server/http3,,pass,unadapted,missing,missing,,No dynamic value at the inclusive threshold
+H3H-49,641,Reject a dynamic value of length 513 before a request,server/http3,,pass,unadapted,missing,missing,,No dynamic encoder stream validation at this threshold
+H3H-50,656,Accept a header list using a 450-byte dynamic value,server/http3,,pass,unadapted,missing,missing,,No configurable 512-byte list with dynamic references
+H3H-51,669,Accept the list at the 451-byte value boundary,server/http3,,pass,unadapted,missing,missing,,No equivalent aggregate budget with dynamic references
+H3H-52,682,Return 400 for a list with a 452-byte dynamic value,server/http3,,pass,unadapted,missing,missing,,No corresponding dynamic aggregate threshold
+H3H-53,698,Accept one 400-byte indexed value,server/http3,,pass,unadapted,missing,missing,,No resident longname field
+H3H-54,710,Charge two decoded values despite small wire indices,server/http3,,pass,unadapted,missing,missing,,Cannot reference the same dynamic field twice
+H3H-55,732,Prevent a newline from creating a second request field,server/http3,h3_fields,pass,pass,pass,verified-pass,,No reflected Referer. Also check that the origin received no request
+H3H-56,734,Return 400 on an invalid line break,server/http3,h3_fields,pass,fail,fail,verified-failure,,No response status. Decoder rejects malformed fields before service dispatch
+H3H-57,749,Retain the field following an underscored name,server/http3,h3_fields,pass,pass,pass,verified-pass,,Referer survived the preceding name
+H3H-58,764,Return 400 for a colon inside a field name,server/http3,h3_fields,pass,fail,fail,verified-failure,,No 400 HEADERS on invalid name
+H3H-59,776,Return 400 for a space inside a field name,server/http3,h3_fields,pass,fail,fail,verified-failure,,No 400 HEADERS on name with space
+H3H-60,788,Return 400 for a control byte inside a name,server/http3,h3_fields,pass,fail,fail,verified-failure,,No 400 HEADERS on control byte
+H3H-61,803,Pass underscored names when explicitly enabled,server/http3,h3_fields,pass,fail,pass,verified-pass,,Default underscore handling preserved the field without an extra toggle
+H3H-62,819,Pass underscored names with invalid filtering off,server/http3,h3_fields,pass,fail,pass,verified-pass,,Default field handling also preserved the name in the second listener
+H3H-63,832,Require 400 on a missing scheme,server/http3,h3_fields,pass,fail,fail,verified-failure,,No 400 HEADERS on missing scheme
+H3H-64,846,Require 400 on a pseudo-header after a regular field,server/http3,h3_fields,pass,fail,fail,verified-failure,,No 400 HEADERS on late pseudo-field
+H3H-65,854,Require a subsequent valid stream to succeed,server/http3,h3_fields,pass,pass,pass,verified-pass,,Next request succeeded on the same connection
+H3H-66,867,Require 400 when both authority and Host are absent,server/http,h3_fields,pass,fail,fail,verified-failure,,No 400 HEADERS for absent authority and Host
+H3H-67,880,Require 400 for an empty authority,server/http,h3_fields,pass,fail,fail,verified-failure,,No 400 HEADERS for empty authority
+H3H-68,893,Allow Host without authority,server/http,h3_fields,pass,pass,pass,verified-pass,,Host allowed without authority
+H3H-69,909,Allow Host with port without authority,server/http,h3_fields,pass,pass,pass,verified-pass,1.29.4#3,Port in Host accepted
+H3H-70,926,Allow matching authority and Host,server/http,h3_fields,pass,pass,pass,verified-pass,,Equal names accepted
+H3H-71,943,Allow matching authority and Host including port,server/http,h3_fields,pass,pass,pass,verified-pass,1.29.4#3,Equal explicit ports accepted
+H3H-72,959,Reject conflicting hostnames with 400,server/http,h3_fields,pass,fail,fail,verified-failure,1.29.4#3,No 400 HEADERS on name conflict
+H3H-73,973,Reject conflicting ports with 400,server/http,h3_fields,pass,fail,fail,verified-failure,1.29.4#3,No 400 HEADERS on port conflict
+H3H-74,982,Reject a path without a leading slash with 400,server/http3,h3_fields,pass,fail,fail,verified-failure,,No 400 HEADERS for relative path
+H3H-75,988,Reject an embedded path control with 400,server/http3,h3_fields,pass,fail,fail,verified-failure,,No 400 HEADERS for invalid path byte
+H3H-76,1000,Return 400 on reset while waiting for dynamic insertions,server/http3,,pass,unadapted,missing,missing,,No required insert count blocking
+H3H-77,1007,Reset the correct stream after a blocked insertion timeout,server/http3,,pass,unadapted,missing,missing,,No blocked dynamic stream or one-second configurable deadline
+H3H-78,lib:82,No alerts on header run shutdown,server,check_log,pass,pass,pass,verified-pass,,No alert after exercising adapted sections
+H3H-79,lib:89,No sanitizer output on header run shutdown,server,check_log,pass,pass,pass,verified-pass,,No sanitizer message in exercised sections
+PUC-01,77,Omit a field for an empty cookie,proxy/headers,upstream_cookie,pass,pass,pass,verified-pass,1.7.1#1,Initially emitted an empty field
+PUC-02,78,Omit an empty value before a semicolon,proxy/headers,upstream_cookie,pass,pass,pass,verified-pass,,Initially emitted an empty field
+PUC-03,79,Omit a space-only cookie before a semicolon,proxy/headers,upstream_cookie,pass,pass,pass,verified-pass,,Initially emitted an empty field
+PUC-04,80,Ignore padding around an empty assignment before Domain,proxy/headers,upstream_cookie,pass,pass,pass,verified-pass,,No derived field
+PUC-05,82,Project a single character,proxy/headers,upstream_cookie,pass,fail,pass,verified-pass,,Exact x
+PUC-06,83,Preserve a lone comma,proxy/headers,upstream_cookie,pass,fail,pass,verified-pass,,No comma splitting
+PUC-07,84,Do not treat a tab before the equals sign as space,proxy/headers,upstream_cookie,pass,pass,pass,verified-pass,,No matching cookie
+PUC-08,85,Keep the quotes around a value,proxy/headers,upstream_cookie,pass,fail,pass,verified-pass,,No decoding or quote removal
+PUC-09,86,Pass a normal token unchanged,proxy/headers,upstream_cookie,pass,fail,pass,verified-pass,,Exact content
+PUC-10,87,Preserve a pair of internal spaces before attributes,proxy/headers,upstream_cookie,pass,fail,pass,verified-pass,,Stop at the first semicolon
+PUC-11,89,Accept one space on either side of the first equals sign,proxy/headers,upstream_cookie,pass,fail,pass,verified-pass,,Initially missed the padded name
+PUC-12,91,Preserve the dots in a three-part value,proxy/headers,upstream_cookie,pass,fail,pass,verified-pass,,Exact 1.2.3
+PUC-13,92,Keep a second equals sign in front of abc,proxy/headers,upstream_cookie,pass,fail,pass,verified-pass,,Only the first equals sign separates the name
+PUC-14,93,Keep a single equals sign before an attribute,proxy/headers,upstream_cookie,pass,fail,pass,verified-pass,,One byte value retained
+PUC-15,94,Ignore an empty name before the requested token,proxy/headers,upstream_cookie,pass,pass,pass,verified-pass,,No substring search in a different value
+PUC-16,95,Preserve a second assignment after a comma,proxy/headers,upstream_cookie,pass,fail,pass,verified-pass,,Entire comma-delimited string remains one response value
+PUC-17,96,Stop at a second assignment after a semicolon,proxy/headers,upstream_cookie,pass,fail,pass,verified-pass,,Only the first pair qualifies on a Set-Cookie line
+PUC-18,98,Choose the first matching line and preserve two commas,proxy/headers,upstream_cookie,pass,fail,pass,verified-pass,1.7.1#1,Extract one two three from the first of two response fields
+PUC-19,100,Choose the first value before attributes across repeated lines,proxy/headers,upstream_cookie,pass,fail,pass,verified-pass,1.7.1#1,Exact one
+PUC-20,lib:82,No alerts after the 19 cookie requests,server,check_log,pass,pass,pass,verified-pass,,All 19 requests reached the origin
+PUC-21,lib:89,No sanitizer output after cookie extraction,server,check_log,pass,pass,pass,verified-pass,,Log search only
+HHM-01,144,Join three untrusted X-Forwarded-For values for display,proxy/headers,,baseline-only,unadapted,different,design-difference,1.3.14#5,The identity path discards untrusted forwarding data and emits one address
+HHM-02,146,Join three Cookie lines with semicolon and space,proxy/headers,multi_fields,pass,fail,pass,verified-pass,1.23.0#2,Exact foo then bar then bazz in the reflected origin field
+HHM-03,148,Join three arbitrary Foo fields into a variable,proxy/headers,multi_fields,pass,fail,pass,verified-pass,1.23.0#2,X-Foo echoes the three joined values with comma and space
+HHM-04,155,Select foo from the first request line,proxy/headers,multi_fields,pass,pass,pass,verified-pass,,First projected value is 1
+HHM-05,156,Select bar from the second request line,proxy/headers,multi_fields,pass,pass,pass,verified-pass,,Second projected value is 2
+HHM-06,157,Select bazz from the third request line,proxy/headers,multi_fields,pass,pass,pass,verified-pass,,Third projected value is 3
+HHM-07,163,Preserve an embedded comma when combining Cookie fields,proxy/headers,multi_fields,pass,fail,pass,verified-pass,1.29.6#7,Only the line boundary adds a semicolon and space
+HHM-08,164,Keep the comma and second equals sign in foo,proxy/headers,multi_fields,pass,pass,pass,verified-pass,1.29.6#7,Value includes the complete qux assignment
+HHM-09,165,Select bar after the semicolon following a comma,proxy/headers,multi_fields,pass,pass,pass,verified-pass,1.29.6#7,Returns 2
+HHM-10,166,Select bazz on the next line after the comma,proxy/headers,multi_fields,pass,pass,pass,verified-pass,1.29.6#7,Returns 3
+HHM-11,171,Do not create a separate qux from a comma,proxy/headers,multi_fields,pass,pass,pass,verified-pass,1.29.6#7,No qux field
+HHM-12,182,Skip a bare foo token before a matching pair,proxy/headers,multi_fields,pass,fail,pass,verified-pass,1.31.9#17,Later foo yields 1
+HHM-13,186,Select bar beyond the bare token,proxy/headers,multi_fields,pass,pass,pass,verified-pass,1.31.9#17,Later bar yields 2
+HHM-14,192,Join the three sent Cache-Control fields,proxy/headers,,baseline-only,unadapted,missing,missing,1.23.0#2,No local response field variable for Cache-Control
+HHM-15,193,Join the three sent Link fields,proxy/headers,,baseline-only,unadapted,missing,missing,1.23.0#2,No local response field variable for Link
+HHM-16,194,Join the three sent Foo fields,proxy/headers,,baseline-only,unadapted,missing,missing,1.23.0#2,No general sent field variable
+HHM-17,200,Join three upstream Set-Cookie lines for a separate variable,proxy/headers,,baseline-only,unadapted,missing,missing,1.23.0#2,Separate Set-Cookie lines do not implement an aggregate response variable
+HHM-18,202,Join the three upstream Bar fields,proxy/headers,,baseline-only,unadapted,missing,missing,1.23.0#2,No general upstream field variable
+HHM-19,206,Read foo from the first upstream Set-Cookie line,proxy/headers,multi_fields,pass,fail,pass,verified-pass,1.7.1#1,Projected value 1
+HHM-20,207,Read bar from the second upstream Set-Cookie line,proxy/headers,multi_fields,pass,fail,pass,verified-pass,1.7.1#1,Projected value 2
+HHM-21,208,Read bazz from the third upstream Set-Cookie line,proxy/headers,multi_fields,pass,fail,pass,verified-pass,1.7.1#1,Projected value 3
+HHM-22,212,Join three sent Foo trailer values,proxy/headers,,baseline-only,unadapted,missing,missing,1.23.0#2,The trailer filter lacks a sent trailer variable
+HHM-23,224,Expose the received Host as X-HTTP-Host,proxy/headers,multi_fields,pass,pass,pass,verified-pass,,The validated Host is localhost
+HHM-24,225,Reject duplicate Host on the variable route,server/http,multi_fields,pass,pass,pass,verified-pass,,400 before proxying
+HHM-25,227,Join repeated User-Agent into a response variable,proxy/headers,multi_fields,pass,fail,pass,verified-pass,1.23.0#2,Two User-Agent values remain ordered with comma and space
+HHM-26,229,Join repeated Referer into a response variable,proxy/headers,multi_fields,pass,fail,pass,verified-pass,1.23.0#2,Two Referer values remain ordered with comma and space
+HHM-27,231,Join three Via lines into a response variable,proxy/headers,multi_fields,pass,fail,pass,verified-pass,1.23.0#2,Via variable contains foo then bar then bazz with the original separators
+HHM-28,233,Combine three Cookie lines without assignments,proxy/headers,multi_fields,pass,fail,pass,verified-pass,1.23.0#2,Preserve bare foo then bar then bazz
+HHM-29,235,Expose all X-Forwarded-For fields on the variable route,proxy/headers,,baseline-only,unadapted,different,design-difference,1.3.14#5,Trusted ingress processing emits only the selected address
+HHM-30,243,Expose zero request length as X-Content-Length,proxy/headers,multi_fields,pass,pass,pass,verified-pass,,The origin received X-Content-Length equal to zero
+HHM-31,245,Reject two identical zero lengths on the variable route,server/http,multi_fields,pass,fail,fail,verified-failure,,Hyper collapses the duplicate before dispatch and the origin returns 204
+HHM-32,248,Expose a single Content-Type in the response,proxy/headers,multi_fields,pass,pass,pass,verified-pass,,The selected content type is foo
+HHM-33,250,Join repeated Content-Type for display,proxy/headers,multi_fields,pass,fail,pass,verified-pass,1.23.0#2,Two Content-Type values remain ordered with comma and space
+HHM-34,253,Supply the configured name on hostless HTTP/1.0,server/http,,baseline-only,unadapted,different,design-difference,,No implicit site for a missing authority
+HHM-35,255,Use the supplied HTTP/1.0 Host for X-Host,server/http,multi_fields,pass,pass,pass,verified-pass,,Explicit foo site with a portless Host on the opt-in listener
+HHM-36,257,Reject duplicate Host on HTTP/1.0,server/http,multi_fields,pass,pass,pass,verified-pass,,The same listener accepts HHM-35 but rejects the second Host before dispatch
+HHM-37,261,Expose the Basic username as a response field,proxy/headers,,baseline-only,unadapted,missing,missing,,No username extraction or reflection
+HHM-38,263,Reject repeated Basic authorization on the variable route,server/http,multi_fields,pass,fail,pass,verified-pass,,400 before the origin
+HHM-39,273,Reject duplicate Host on the direct route,server/http,multi_fields,pass,pass,pass,verified-pass,,400 before the origin
+HHM-40,275,Reject duplicate If-Modified-Since,server/http,multi_fields,pass,fail,pass,verified-pass,,400 before the origin
+HHM-41,277,Reject duplicate If-Unmodified-Since,server/http,multi_fields,pass,fail,pass,verified-pass,,400 before the origin
+HHM-42,279,Reject duplicate If-Match,server/http,multi_fields,pass,fail,pass,verified-pass,,400 before the origin
+HHM-43,281,Reject duplicate If-None-Match,server/http,multi_fields,pass,fail,pass,verified-pass,,400 before the origin
+HHM-44,283,Reject two identical zero lengths on the direct route,server/http,multi_fields,pass,fail,fail,verified-failure,,The origin sees one zero length and returns 204 instead of 400
+HHM-45,285,Reject duplicate Content-Range,server/http,multi_fields,pass,fail,pass,verified-pass,,400 before the origin
+HHM-46,287,Reject duplicate If-Range,server/http,multi_fields,pass,fail,pass,verified-pass,,400 before the origin
+HHM-47,289,Reject duplicate Transfer-Encoding,server/http,multi_fields,pass,fail,pass,verified-pass,,The HTTP decoder returns 400
+HHM-48,291,Reject duplicate Expect,server/http,multi_fields,pass,fail,pass,verified-pass,,400 before the origin
+HHM-49,293,Reject duplicate Authorization,server/http,multi_fields,pass,fail,pass,verified-pass,,400 before the origin
+HHM-50,lib:82,No alerts after the repeated field requests,server,check_log,pass,pass,pass,verified-pass,,Separate shutdown check
+HHM-51,lib:89,No sanitizer output after the repeated field requests,server,check_log,pass,pass,pass,verified-pass,,Log search only
+RIP-01,85,Read X-Real-IP from the trusted peer,proxy/headers,real_ip,pass,pass,pass,verified-pass,,The selected address is 192.0.2.1
+RIP-02,92,Read X-Real-IP-Custom on the custom path,proxy/headers,real_ip,pass,pass,pass,verified-pass,,Separate process with a dedicated source field
+RIP-03,99,Select the rightmost of two addresses,proxy/headers,real_ip,pass,pass,pass,verified-pass,,192.0.2.1 on the nearest-hop route
+RIP-04,101,Stop at the nearest trusted address with recursion off,proxy/headers,real_ip,pass,fail,pass,verified-pass,,127.0.0.1 even though this address belongs to a trusted range
+RIP-05,103,Walk one trusted hop and stop at an untrusted address,proxy/headers,real_ip,pass,pass,pass,verified-pass,,192.0.2.1 between two trusted entries
+RIP-06,106,Use the rightmost token of the final forwarded field,proxy/headers,real_ip,pass,fail,pass,verified-pass,1.3.14#5,10.0.1.1 with single hop selection
+RIP-07,114,Traverse repeated fields from the nearest sender,proxy/headers,real_ip,pass,pass,pass,verified-pass,1.3.14#5,192.0.2.1 from the middle of three separate lines
+RIP-08,124,Return 204 and the selected address on a separate connection,proxy/headers,real_ip,pass,pass,pass,verified-pass,,Observable address on the early reply. The common origin emits 204
+RIP-09,lib:82,No alerts after the address selection groups,server,check_log,pass,pass,pass,verified-pass,,All eight paths accounted for
+RIP-10,lib:89,No sanitizer output after the address selection groups,server,check_log,pass,pass,pass,verified-pass,,Log search only
+RRA-01,67,Return the direct socket address for /1,proxy/headers,socket_peer,pass,pass,pass,verified-pass,1.9.7#3,Response reflects the observed socket IP
+RRA-02,68,Keep the direct address across a redirect,proxy,socket_peer,pass,pass,pass,verified-pass,1.11.5#9,The second request reports the socket IP after a 502 on /
+RRA-03,70,Keep the socket address distinct from the trusted reported address,proxy/headers,socket_peer,pass,pass,pass,verified-pass,1.9.7#3,The connected peer is 127.0.0.1 even when reporting 192.0.2.1
+RRA-04,71,Retain the original peer when the reported address is trusted and the request redirects,proxy,socket_peer,pass,pass,pass,verified-pass,1.11.5#9,Fresh index request retains 127.0.0.1 after the root fetch
+RRA-05,lib:82,No alerts in the original-address profile,server,check_log,pass,pass,pass,verified-pass,,Four client requests and six origin calls
+RRA-06,lib:89,No sanitizer output in the original-address profile,server,check_log,pass,pass,pass,verified-pass,,Log search only
+RRP-01,66,Report the original source port of the direct request,proxy/headers,socket_peer,pass,pass,pass,verified-pass,1.11.0#9,Compare with the actual client socket port
+RRP-02,69,Report the original source port after redirection,proxy,socket_peer,pass,pass,pass,verified-pass,1.11.0#9,Compare the index response with the original socket port
+RRP-03,72,Retain the direct port with port 123 in the reported address,proxy/headers,socket_peer,pass,pass,pass,verified-pass,1.11.0#9,The actual client port remains authoritative
+RRP-04,75,Preserve the original port through a redirect with a reported port,proxy,socket_peer,pass,pass,pass,verified-pass,1.11.0#9,The new request reports the original client port rather than 123
+RRP-05,lib:82,No alerts in the peer port profile,server,check_log,pass,pass,pass,verified-pass,,Four client requests and six origin calls
+RRP-06,lib:89,No sanitizer output in the peer port profile,server,check_log,pass,pass,pass,verified-pass,,Log search only
+PCK-01,72,End the HTTP/1.0 reply with the exact decoded eight byte chunk,proxy/pipe,proxy_chunked.t,pass,pass,pass,verified-pass,,Original daemon and raw helper. Only NGINX buffers by location
+PCK-02,73,Deliver the decoded suffix with response buffering disabled,proxy/pipe,proxy_chunked.t,pass,pass,pass,verified-pass,,The final zero chunk must not appear downstream
+PCK-03,74,Capture the decoded body in an SSI variable and echo it,proxy,,baseline-only,unadapted,missing,missing,,No SSI include or variable capture
+PCK-04,lib:82,No alert on chunked HTTP/1.0 delivery,server,check_log,pass,pass,pass,verified-pass,,Direct proxy cases
+PCK-05,lib:89,No sanitizer output on chunked HTTP/1.0 delivery,server,check_log,pass,pass,pass,verified-pass,,Log search only
+PCE-01,62,Do not forward z bytes beyond the first zero chunk,upstream/pool,proxy_chunked_extra.t,pass,pass,pass,verified-pass,1.17.4#6,Original two writes 300 ms apart with the 128 byte NGINX buffers. Independent pool test also checks EOF
+PCE-02,lib:82,No alerts after surplus chunks,server,check_log,pass,pass,pass,verified-pass,,Retain ordinary warnings
+PCE-03,lib:89,No sanitizer output after surplus chunks,server,check_log,pass,pass,pass,verified-pass,,Log search only
+PEX-01,77,Return the declared eight bytes without the surplus suffix,upstream/pool,proxy_extra_data.t,pass,pass,pass,verified-pass,1.19.1#2,Check body boundary on the root path
+PEX-02,78,Preserve the short prefix and suppress the after-body subrequest,proxy/pipe,proxy_extra_data.t,pass,pass,pass,missing,1.5.3#2,Prefix delivered but there is no after-body filter to suppress
+PEX-03,79,Preserve status without the after-body suffix on empty premature EOF,proxy/pipe,proxy_extra_data.t,pass,pass,pass,missing,1.5.3#2,Status lost before fix. No after-body filter for the negative check
+PEX-04,81,Exclude surplus origin bytes on HEAD,proxy/pipe,proxy_extra_data.t,pass,pass,pass,verified-pass,,Check status and absence of SEE-THIS
+PEX-05,82,Suppress an incomplete representation on HEAD,proxy/pipe,proxy_extra_data.t,pass,pass,pass,verified-pass,,No payload despite an origin prefix
+PEX-06,83,Retain HEAD status when the origin sends headers only,proxy/pipe,proxy_extra_data.t,pass,pass,pass,verified-pass,,Status match only
+PEX-07,87,Discard excess bytes without response buffering,upstream/pool,proxy_extra_data.t,pass,pass,pass,verified-pass,1.19.1#2,Check eight byte boundary under /unbuf/
+PEX-08,89,Preserve an unbuffered short prefix and suppress appending,proxy/pipe,proxy_extra_data.t,pass,pass,pass,missing,1.5.3#2,Prefix delivered but after-body filter missing
+PEX-09,91,Keep the unbuffered final status on empty premature EOF without appending,proxy/pipe,proxy_extra_data.t,pass,pass,pass,missing,1.5.3#2,Status lost before fix. No after-body filter for the negative check
+PEX-10,94,Suppress the excess representation on unbuffered HEAD,proxy/pipe,proxy_extra_data.t,pass,pass,pass,verified-pass,,Status 200 and no SEE-THIS
+PEX-11,96,Suppress a short unbuffered representation on HEAD,proxy/pipe,proxy_extra_data.t,pass,pass,pass,verified-pass,,Status 200 and no prefix
+PEX-12,98,Return status on an empty unbuffered HEAD reply,proxy/pipe,proxy_extra_data.t,pass,pass,pass,verified-pass,,Status match only
+PEX-13,103,Suppress client bytes on cacheable HEAD when origin HEAD has no body,proxy,,baseline-only,unadapted,missing,missing,,Requires cache fill by GET conversion
+PEX-14,104,Suppress a complete representation during HEAD cache fill,proxy,,baseline-only,unadapted,missing,missing,,No response cache
+PEX-15,105,Suppress an overlong representation during HEAD cache fill,proxy,,baseline-only,unadapted,missing,missing,,No response cache
+PEX-16,106,Suppress a truncated representation during HEAD cache fill,proxy,,baseline-only,unadapted,missing,missing,,No response cache
+PEX-17,108,GET after HEAD with no body on the origin HEAD path,proxy,,baseline-only,unadapted,missing,missing,,No cache or HEAD conversion
+PEX-18,109,GET the matching cached representation after HEAD,proxy,,baseline-only,unadapted,missing,missing,,No response cache
+PEX-19,110,Reject surplus bytes in the cached result after HEAD,proxy,,baseline-only,unadapted,missing,missing,,No response cache
+PEX-20,112,Avoid appending to a truncated GET after HEAD,proxy,,baseline-only,unadapted,missing,missing,,No response cache or after-body filter
+PEX-21,117,Exclude surplus bytes for an explicit zero length,upstream/pool,proxy_extra_data.t,pass,pass,pass,verified-pass,1.21.4#10,Separate origin test requires the socket to close
+PEX-22,118,Discard unbuffered bytes beyond a zero length,upstream/pool,proxy_extra_data.t,pass,pass,pass,verified-pass,1.19.7#4,Check alongside the shutdown log for ticket 2117
+PEX-23,lib:82,No zero size buffer alert or panic,server,check_log,pass,pass,pass,verified-pass,1.19.7#4,Includes the unbuffered zero length case
+PEX-24,lib:89,No sanitizer output after length mismatches,server,check_log,pass,pass,pass,verified-pass,,Log search only
+PNC-01,76,Read all declared bytes from a peer waiting for close,proxy/pipe,proxy_noclose.t,pass,pass,pass,verified-pass,,Origin waits up to ten seconds
+PNC-02,77,Receive the second packet before origin close,proxy/pipe,proxy_noclose.t,pass,pass,pass,verified-pass,,Original 100 ms gap before AND-THIS
+PNC-03,78,Complete by length before the longer origin timeout,proxy/pipe,proxy_noclose.t,pass,pass,pass,verified-pass,,Ten second origin budget exceeds the Perl helper alarm of eight seconds
+PNC-04,84,Deliver an unframed prefix before idle close,proxy/pipe,proxy_noclose.t,pass,pass,pass,verified-pass,,The buffered NGINX baseline fails its TODO. All streaming profiles pass with no TODO exemption
+PNC-05,lib:82,No alerts after an idle close,server,check_log,pass,pass,pass,verified-pass,,Original delayed origin
+PNC-06,lib:89,No sanitizer output after an idle close,server,check_log,pass,pass,pass,verified-pass,,Log search only
+PWS-01,77,Complete the WebSocket opening handshake,proxy/upgrade,proxy_websocket.t,pass,pass,pass,verified-pass,,Original Protocol::WebSocket client and server
+PWS-02,85,Echo foo as bar in a WebSocket reply,proxy/upgrade,proxy_websocket.t,pass,pass,pass,verified-pass,,Require the decoded payload exactly
+PWS-03,90,Receive a WebSocket frame containing 16384 copies of bar,proxy/upgrade,proxy_websocket.t,pass,pass,pass,verified-pass,,Match the entire 49152 byte message
+PWS-04,100,Receive large WebSocket frame in pair 1 with 16384 bar repeats and digits,proxy/upgrade,proxy_websocket.t,pass,pass,pass,verified-pass,,The upstream regex checks for a numeric suffix without comparing its value
+PWS-05,101,Receive small WebSocket frame in pair 1 equal to bazz1,proxy/upgrade,proxy_websocket.t,pass,pass,pass,verified-pass,,Ten pairs written before any response read
+PWS-06,100,Receive large WebSocket frame in pair 2 with 16384 bar repeats and digits,proxy/upgrade,proxy_websocket.t,pass,pass,pass,verified-pass,,The upstream regex checks for a numeric suffix without comparing its value
+PWS-07,101,Receive small WebSocket frame in pair 2 equal to bazz2,proxy/upgrade,proxy_websocket.t,pass,pass,pass,verified-pass,,Ten pairs written before any response read
+PWS-08,100,Receive large WebSocket frame in pair 3 with 16384 bar repeats and digits,proxy/upgrade,proxy_websocket.t,pass,pass,pass,verified-pass,,The upstream regex checks for a numeric suffix without comparing its value
+PWS-09,101,Receive small WebSocket frame in pair 3 equal to bazz3,proxy/upgrade,proxy_websocket.t,pass,pass,pass,verified-pass,,Ten pairs written before any response read
+PWS-10,100,Receive large WebSocket frame in pair 4 with 16384 bar repeats and digits,proxy/upgrade,proxy_websocket.t,pass,pass,pass,verified-pass,,The upstream regex checks for a numeric suffix without comparing its value
+PWS-11,101,Receive small WebSocket frame in pair 4 equal to bazz4,proxy/upgrade,proxy_websocket.t,pass,pass,pass,verified-pass,,Ten pairs written before any response read
+PWS-12,100,Receive large WebSocket frame in pair 5 with 16384 bar repeats and digits,proxy/upgrade,proxy_websocket.t,pass,pass,pass,verified-pass,,The upstream regex checks for a numeric suffix without comparing its value
+PWS-13,101,Receive small WebSocket frame in pair 5 equal to bazz5,proxy/upgrade,proxy_websocket.t,pass,pass,pass,verified-pass,,Ten pairs written before any response read
+PWS-14,100,Receive large WebSocket frame in pair 6 with 16384 bar repeats and digits,proxy/upgrade,proxy_websocket.t,pass,pass,pass,verified-pass,,The upstream regex checks for a numeric suffix without comparing its value
+PWS-15,101,Receive small WebSocket frame in pair 6 equal to bazz6,proxy/upgrade,proxy_websocket.t,pass,pass,pass,verified-pass,,Ten pairs written before any response read
+PWS-16,100,Receive large WebSocket frame in pair 7 with 16384 bar repeats and digits,proxy/upgrade,proxy_websocket.t,pass,pass,pass,verified-pass,,The upstream regex checks for a numeric suffix without comparing its value
+PWS-17,101,Receive small WebSocket frame in pair 7 equal to bazz7,proxy/upgrade,proxy_websocket.t,pass,pass,pass,verified-pass,,Ten pairs written before any response read
+PWS-18,100,Receive large WebSocket frame in pair 8 with 16384 bar repeats and digits,proxy/upgrade,proxy_websocket.t,pass,pass,pass,verified-pass,,The upstream regex checks for a numeric suffix without comparing its value
+PWS-19,101,Receive small WebSocket frame in pair 8 equal to bazz8,proxy/upgrade,proxy_websocket.t,pass,pass,pass,verified-pass,,Ten pairs written before any response read
+PWS-20,100,Receive large WebSocket frame in pair 9 with 16384 bar repeats and digits,proxy/upgrade,proxy_websocket.t,pass,pass,pass,verified-pass,,The upstream regex checks for a numeric suffix without comparing its value
+PWS-21,101,Receive small WebSocket frame in pair 9 equal to bazz9,proxy/upgrade,proxy_websocket.t,pass,pass,pass,verified-pass,,Ten pairs written before any response read
+PWS-22,100,Receive large WebSocket frame in pair 10 with 16384 bar repeats and digits,proxy/upgrade,proxy_websocket.t,pass,pass,pass,verified-pass,,The upstream regex checks for a numeric suffix without comparing its value
+PWS-23,101,Receive small WebSocket frame in pair 10 equal to bazz10,proxy/upgrade,proxy_websocket.t,pass,pass,pass,verified-pass,,Ten pairs written before any response read
+PWS-24,110,Open a WebSocket with a frame in the handshake write,proxy/upgrade,proxy_websocket.t,pass,pass,pass,verified-pass,1.5.9#12,The original client sends foo early
+PWS-25,115,Return bar for the WebSocket frame sent during handshake,proxy/upgrade,proxy_websocket.t,pass,pass,pass,verified-pass,1.5.9#12,Preserve client read-ahead across the switch
+PWS-26,118,Receive bar again on the same WebSocket,proxy/upgrade,proxy_websocket.t,pass,pass,pass,verified-pass,1.5.9#12,New frame after the early response
+PWS-27,lib:82,No alert after both WebSocket sessions,server,check_log,pass,pass,pass,verified-pass,,Original daemon and client
+PWS-28,lib:89,No sanitizer output after WebSocket handoff,server,check_log,pass,pass,pass,verified-pass,,Log search only
+PUP-01,83,Switch to foo and receive the first handshaked line,proxy/upgrade,proxy_upgrade.t,pass,pass,pass,verified-pass,,A 101 alone is insufficient
+PUP-02,91,Receive bar for a single foo line,proxy/upgrade,proxy_upgrade.t,pass,pass,pass,verified-pass,,Use original FIN framing
+PUP-03,96,Return 16384 copies of bar over the foo tunnel,proxy/upgrade,proxy_upgrade.t,pass,pass,pass,verified-pass,,Match the entire large line without the delimiter
+PUP-04,106,Receive large foo line in pair 1 with 16384 bar repeats and digits,proxy/upgrade,proxy_upgrade.t,pass,pass,pass,verified-pass,,The upstream regex checks for a numeric suffix without comparing its value
+PUP-05,107,Receive small foo line in pair 1 equal to bazz1,proxy/upgrade,proxy_upgrade.t,pass,pass,pass,verified-pass,,Twenty lines share one final FIN
+PUP-06,106,Receive large foo line in pair 2 with 16384 bar repeats and digits,proxy/upgrade,proxy_upgrade.t,pass,pass,pass,verified-pass,,The upstream regex checks for a numeric suffix without comparing its value
+PUP-07,107,Receive small foo line in pair 2 equal to bazz2,proxy/upgrade,proxy_upgrade.t,pass,pass,pass,verified-pass,,Twenty lines share one final FIN
+PUP-08,106,Receive large foo line in pair 3 with 16384 bar repeats and digits,proxy/upgrade,proxy_upgrade.t,pass,pass,pass,verified-pass,,The upstream regex checks for a numeric suffix without comparing its value
+PUP-09,107,Receive small foo line in pair 3 equal to bazz3,proxy/upgrade,proxy_upgrade.t,pass,pass,pass,verified-pass,,Twenty lines share one final FIN
+PUP-10,106,Receive large foo line in pair 4 with 16384 bar repeats and digits,proxy/upgrade,proxy_upgrade.t,pass,pass,pass,verified-pass,,The upstream regex checks for a numeric suffix without comparing its value
+PUP-11,107,Receive small foo line in pair 4 equal to bazz4,proxy/upgrade,proxy_upgrade.t,pass,pass,pass,verified-pass,,Twenty lines share one final FIN
+PUP-12,106,Receive large foo line in pair 5 with 16384 bar repeats and digits,proxy/upgrade,proxy_upgrade.t,pass,pass,pass,verified-pass,,The upstream regex checks for a numeric suffix without comparing its value
+PUP-13,107,Receive small foo line in pair 5 equal to bazz5,proxy/upgrade,proxy_upgrade.t,pass,pass,pass,verified-pass,,Twenty lines share one final FIN
+PUP-14,106,Receive large foo line in pair 6 with 16384 bar repeats and digits,proxy/upgrade,proxy_upgrade.t,pass,pass,pass,verified-pass,,The upstream regex checks for a numeric suffix without comparing its value
+PUP-15,107,Receive small foo line in pair 6 equal to bazz6,proxy/upgrade,proxy_upgrade.t,pass,pass,pass,verified-pass,,Twenty lines share one final FIN
+PUP-16,106,Receive large foo line in pair 7 with 16384 bar repeats and digits,proxy/upgrade,proxy_upgrade.t,pass,pass,pass,verified-pass,,The upstream regex checks for a numeric suffix without comparing its value
+PUP-17,107,Receive small foo line in pair 7 equal to bazz7,proxy/upgrade,proxy_upgrade.t,pass,pass,pass,verified-pass,,Twenty lines share one final FIN
+PUP-18,106,Receive large foo line in pair 8 with 16384 bar repeats and digits,proxy/upgrade,proxy_upgrade.t,pass,pass,pass,verified-pass,,The upstream regex checks for a numeric suffix without comparing its value
+PUP-19,107,Receive small foo line in pair 8 equal to bazz8,proxy/upgrade,proxy_upgrade.t,pass,pass,pass,verified-pass,,Twenty lines share one final FIN
+PUP-20,106,Receive large foo line in pair 9 with 16384 bar repeats and digits,proxy/upgrade,proxy_upgrade.t,pass,pass,pass,verified-pass,,The upstream regex checks for a numeric suffix without comparing its value
+PUP-21,107,Receive small foo line in pair 9 equal to bazz9,proxy/upgrade,proxy_upgrade.t,pass,pass,pass,verified-pass,,Twenty lines share one final FIN
+PUP-22,106,Receive large foo line in pair 10 with 16384 bar repeats and digits,proxy/upgrade,proxy_upgrade.t,pass,pass,pass,verified-pass,,The upstream regex checks for a numeric suffix without comparing its value
+PUP-23,107,Receive small foo line in pair 10 equal to bazz10,proxy/upgrade,proxy_upgrade.t,pass,pass,pass,verified-pass,,Twenty lines share one final FIN
+PUP-24,118,Accept a foo handshake and message in one write,proxy/upgrade,proxy_upgrade.t,pass,pass,pass,verified-pass,1.5.9#12,Check the 101 and initial handshaked line
+PUP-25,123,Read bar for the foo sent with the opening request,proxy/upgrade,proxy_upgrade.t,pass,pass,pass,verified-pass,1.5.9#12,No lost bytes at handoff
+PUP-26,126,Read bar for a second foo after handoff,proxy/upgrade,proxy_upgrade.t,pass,pass,pass,verified-pass,1.5.9#12,Recheck continued client reads
+PUP-27,136,Refuse a switch on Connection alone,proxy/headers,proxy_upgrade.t,pass,pass,pass,verified-pass,,No Upgrade field in the request. Preserve buffered NGINX baseline
+PUP-28,141,Reject an SSI subrequest attempting an upgrade,proxy,,baseline-only,unadapted,missing,missing,1.13.7#2,Error page 101 rejection covers a related path but SSI is absent
+PUP-29,150,Match first client byte total and 540793 body bytes and upgrade,telemetry,proxy_upgrade.t,pass,fail,pass,verified-pass,,Caddy logs body size without a header-inclusive count
+PUP-30,151,Match pipelined client byte total and 22 body bytes and upgrade,telemetry,proxy_upgrade.t,pass,fail,pass,verified-pass,,Original helper counts actual reads including headers. Caddy lacks the total
+PUP-31,lib:82,No alert after foo handoff and refusal,server,check_log,pass,pass,pass,verified-pass,,The shared run excludes SSI
+PUP-32,lib:89,No sanitizer output after foo handoff,server,check_log,pass,pass,pass,verified-pass,,Log search only
