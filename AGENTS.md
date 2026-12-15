@@ -1,0 +1,14 @@
+# Working on Vibegress
+
+Read [DEVELOPMENT.md](DEVELOPMENT.md) before implementation. On a new machine, follow the [handoff instructions](DEVELOPMENT.md#starting-on-a-new-machine). Follow its [Rust architecture rules](DEVELOPMENT.md#rust-architecture-rules), [code map](docs/architecture.md), and [engineering review](docs/engineering-review.md). Inspect the current branch, worktree, and index before editing. Preserve unrelated work.
+
+- Design and deliver the whole system under [one acceptance contract](DEVELOPMENT.md#acceptance). Establish the module boundaries, data contracts, failure behavior, and end-to-end tests together before writing production code. Work in dependency order within that design. Do not substitute a partial release, a temporary architecture, or a roadmap for the requested implementation.
+- Use one production path for each operation. Exercise it in local examples, integration tests, and deployments. Fix a broken boundary at its owner and remove superseded paths in the same change. Keep fixtures and test doubles in tests.
+- Implement the server and CLI in Rust. Use English for code, comments, docs, examples, user-facing defaults, and commit messages.
+- For architectural decisions, trace the [source findings](docs/source-review.md) to the [pinned checkouts](docs/engineering-review.md#pinned-source-references) and the [verification matrix](docs/feature-matrix.md). Record the code paths, trade-offs and corresponding local tests. Keep reference checkouts outside the repository.
+- Apply the [dependency selection rules](DEVELOPMENT.md#selecting-open-source-dependencies) and follow the [technology decisions](docs/technology-decisions.md). Distinguish documented behavior, dependency resolution and tested results. Reopen the selection if a required behavior needs a protocol fork or a duplicate implementation.
+- Before a feature, identify the module that owns the behavior, the state it may change, and the test that will prove it works. For a small change, a sentence is enough.
+- Keep request handling independent of management and storage. Give each rule one owner. Use private modules and concrete types first. Add a file, abstraction, or crate only when it solves a present problem.
+- Keep changes focused. Remove obsolete paths introduced or replaced by the change. Avoid unrelated rewrites, speculative extension points, and duplicated fallback logic.
+- For Rust changes, run the [checks](DEVELOPMENT.md#reviewing-a-change). Report the behavior tested, results, and remaining gaps. Explain any new cross-module dependency or deviation from the architecture.
+- Keep secrets and live configuration out of files, examples, logs, and history. Keep changes local until authorized to commit or push. Keep the repository private until the owner explicitly approves publication.
